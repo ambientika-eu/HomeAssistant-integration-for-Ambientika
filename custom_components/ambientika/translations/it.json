@@ -60,7 +60,7 @@
         }
       },
       "radon": {
-        "description": "Finché il radon supera la soglia, o l'entità di allarme è accesa, tutte le unità funzionano in immissione (sovrapressione con aria fresca). Poi ogni unità riprende la modalità che aveva prima. La protezione radon ha la precedenza sul controllo del punto di rugiada.",
+        "description": "Finché il radon supera la soglia, o l'entità di allarme è accesa, NeuraCell-X regola i ventilatori in modo che nell'ambiente si crei una zona in sovrapressione. Poi NeuraCell-X riprende la regolazione normale.",
         "data": {
           "neuracell_enabled": "Protezione radon",
           "radon_source": "Sorgente",

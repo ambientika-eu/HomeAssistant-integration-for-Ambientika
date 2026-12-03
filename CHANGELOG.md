@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Radon option text (11 languages): NeuraCell-X now "controls the fans so that an overpressure zone builds up in the room" – same wording as website and web app, without mode, fan step or priority.
+
 ## 1.6.0 – 2026-11-23
 
 The integration now works like the Ambientika MQTT Bridge: the same values, the same rules, the same options.

@@ -60,7 +60,7 @@
         }
       },
       "radon": {
-        "description": "Solange der Radonwert über dem Schwellwert liegt oder die Alarm-Entität an ist, laufen alle Geräte im Zuluftmodus (Überdruck mit Frischluft). Danach bekommt jedes Gerät den Modus zurück, den es vorher hatte. Der Radonschutz hat Vorrang vor der Taupunktsteuerung.",
+        "description": "Solange der Radonwert über dem Schwellwert liegt oder die Alarm-Entität an ist, regelt NeuraCell-X die Lüfter so, dass im Raum eine Überdruckzone entsteht. Danach übernimmt NeuraCell-X wieder die normale Regelung.",
         "data": {
           "neuracell_enabled": "Radonschutz",
           "radon_source": "Quelle",

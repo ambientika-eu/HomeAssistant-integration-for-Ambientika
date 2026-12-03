@@ -60,7 +60,7 @@
         }
       },
       "radon": {
-        "description": "Dopóki radon przekracza próg lub encja alarmu jest włączona, wszystkie urządzenia pracują w nawiewie (nadciśnienie świeżego powietrza). Potem każde urządzenie wraca do trybu, który miało wcześniej. Ochrona przed radonem ma pierwszeństwo przed sterowaniem punktem rosy.",
+        "description": "Dopóki radon przekracza próg lub encja alarmu jest włączona, NeuraCell-X reguluje wentylatory tak, aby w pomieszczeniu powstała strefa nadciśnienia. Potem NeuraCell-X wraca do normalnej regulacji.",
         "data": {
           "neuracell_enabled": "Ochrona przed radonem",
           "radon_source": "Źródło",

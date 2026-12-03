@@ -60,7 +60,7 @@
         }
       },
       "radon": {
-        "description": "Dokud je radon nad prahem nebo je entita alarmu zapnutá, běží všechny jednotky v přívodu (přetlak čerstvého vzduchu). Poté každá jednotka dostane zpět režim, který měla předtím. Ochrana proti radonu má přednost před řízením rosného bodu.",
+        "description": "Dokud je radon nad prahem nebo je entita alarmu zapnutá, reguluje NeuraCell-X ventilátory tak, aby v místnosti vznikla přetlaková zóna. Poté NeuraCell-X obnoví běžnou regulaci.",
         "data": {
           "neuracell_enabled": "Ochrana proti radonu",
           "radon_source": "Zdroj",

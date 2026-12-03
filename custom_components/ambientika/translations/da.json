@@ -60,7 +60,7 @@
         }
       },
       "radon": {
-        "description": "Så længe radon ligger over grænsen, eller alarmenheden er tændt, kører alle enheder i indblæsning (overtryk med frisk luft). Bagefter får hver enhed den tilstand tilbage, den havde før. Radonbeskyttelsen har forrang for dugpunktsstyringen.",
+        "description": "Så længe radon ligger over grænsen, eller alarmenheden er tændt, regulerer NeuraCell-X ventilatorerne, så der opstår en overtrykszone i rummet. Bagefter genoptager NeuraCell-X den normale regulering.",
         "data": {
           "neuracell_enabled": "Radonbeskyttelse",
           "radon_source": "Kilde",

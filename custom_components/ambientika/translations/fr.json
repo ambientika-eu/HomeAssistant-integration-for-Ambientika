@@ -60,7 +60,7 @@
         }
       },
       "radon": {
-        "description": "Tant que le radon dépasse le seuil, ou que l'entité d'alarme est activée, toutes les unités fonctionnent en insufflation (surpression d'air frais). Ensuite chaque unité retrouve le mode qu'elle avait avant. La protection radon a la priorité sur la régulation du point de rosée.",
+        "description": "Tant que le radon dépasse le seuil, ou que l'entité d'alarme est activée, NeuraCell-X règle les ventilateurs de sorte qu'une zone de surpression s'établisse dans la pièce. Ensuite NeuraCell-X reprend la régulation normale.",
         "data": {
           "neuracell_enabled": "Protection radon",
           "radon_source": "Source",

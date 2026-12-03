@@ -60,7 +60,7 @@
         }
       },
       "radon": {
-        "description": "Zolang de radonwaarde boven de drempel ligt, of de alarmentiteit aan is, draaien alle apparaten in toevoer (overdruk met verse lucht). Daarna krijgt elk apparaat de modus terug die het daarvoor had. De radonbescherming gaat voor op de dauwpuntregeling.",
+        "description": "Zolang de radonwaarde boven de drempel ligt, of de alarmentiteit aan is, regelt NeuraCell-X de ventilatoren zo dat er in de ruimte een overdrukzone ontstaat. Daarna neemt NeuraCell-X de normale regeling weer op.",
         "data": {
           "neuracell_enabled": "Radonbescherming",
           "radon_source": "Bron",

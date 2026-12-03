@@ -60,7 +60,7 @@
         }
       },
       "radon": {
-        "description": "Så länge radon ligger över tröskeln, eller larmentiteten är på, går alla enheter i tilluft (övertryck med frisk luft). Därefter får varje enhet tillbaka det läge den hade innan. Radonskyddet går före daggpunktsstyrningen.",
+        "description": "Så länge radon ligger över tröskeln, eller larmentiteten är på, reglerar NeuraCell-X fläktarna så att en övertryckszon uppstår i rummet. Därefter återgår NeuraCell-X till normal reglering.",
         "data": {
           "neuracell_enabled": "Radonskydd",
           "radon_source": "Källa",

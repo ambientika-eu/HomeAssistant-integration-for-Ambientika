@@ -60,7 +60,7 @@
         }
       },
       "radon": {
-        "description": "While radon is above the threshold, or the alarm entity is on, every unit runs in Intake (fresh-air overpressure). Afterwards every unit gets back the mode it had before. Radon protection has priority over the dew-point control.",
+        "description": "While radon is above the threshold, or the alarm entity is on, NeuraCell-X controls the fans so that an overpressure zone builds up in the room. Afterwards NeuraCell-X returns to normal control.",
         "data": {
           "neuracell_enabled": "Radon protection",
           "radon_source": "Source",

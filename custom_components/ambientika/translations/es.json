@@ -60,7 +60,7 @@
         }
       },
       "radon": {
-        "description": "Mientras el radón supere el umbral, o la entidad de alarma esté encendida, todas las unidades funcionan en impulsión (sobrepresión con aire fresco). Después cada unidad recupera el modo que tenía antes. La protección contra radón tiene prioridad sobre el control del punto de rocío.",
+        "description": "Mientras el radón supere el umbral, o la entidad de alarma esté encendida, NeuraCell-X regula los ventiladores para que se forme una zona de sobrepresión en la estancia. Después NeuraCell-X retoma la regulación normal.",
         "data": {
           "neuracell_enabled": "Protección contra radón",
           "radon_source": "Origen",

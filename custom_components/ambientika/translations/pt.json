@@ -60,7 +60,7 @@
         }
       },
       "radon": {
-        "description": "Enquanto o radão estiver acima do limiar, ou a entidade de alarme estiver ligada, todas as unidades funcionam em insuflação (sobrepressão com ar fresco). Depois cada unidade retoma o modo que tinha antes. A proteção contra radão tem prioridade sobre o controlo do ponto de orvalho.",
+        "description": "Enquanto o radão estiver acima do limiar, ou a entidade de alarme estiver ligada, o NeuraCell-X regula os ventiladores para que se forme uma zona de sobrepressão na divisão. Depois o NeuraCell-X retoma a regulação normal.",
         "data": {
           "neuracell_enabled": "Proteção contra radão",
           "radon_source": "Origem",
