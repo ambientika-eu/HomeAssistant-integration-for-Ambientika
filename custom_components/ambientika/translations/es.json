@@ -170,6 +170,28 @@
         "name": "Restablecer filtro"
       }
     },
+    "climate": {
+      "climate": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "smart": "Smart",
+              "auto": "Auto",
+              "manual_heat_recovery": "Manual con recuperación de calor",
+              "night": "Noche",
+              "away_home": "Ausente",
+              "surveillance": "Vigilancia",
+              "timed_expulsion": "Extracción temporizada",
+              "expulsion": "Extracción",
+              "intake": "Impulsión",
+              "master_slave_flow": "Flujo de Master a Slave",
+              "slave_master_flow": "Flujo de Slave a Master",
+              "off": "Apagado"
+            }
+          }
+        }
+      }
+    },
     "sensor": {
       "air_quality": {
         "name": "Calidad del aire",

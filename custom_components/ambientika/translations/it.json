@@ -170,6 +170,28 @@
         "name": "Reset filtro"
       }
     },
+    "climate": {
+      "climate": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "smart": "Smart",
+              "auto": "Auto",
+              "manual_heat_recovery": "Manuale con recupero di calore",
+              "night": "Notte",
+              "away_home": "Assente",
+              "surveillance": "Sorveglianza",
+              "timed_expulsion": "Estrazione temporizzata",
+              "expulsion": "Estrazione",
+              "intake": "Immissione",
+              "master_slave_flow": "Flusso da Master a Slave",
+              "slave_master_flow": "Flusso da Slave a Master",
+              "off": "Spento"
+            }
+          }
+        }
+      }
+    },
     "sensor": {
       "air_quality": {
         "name": "Qualità dell'aria",

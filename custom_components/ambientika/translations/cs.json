@@ -170,6 +170,28 @@
         "name": "Reset filtru"
       }
     },
+    "climate": {
+      "climate": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "smart": "Smart",
+              "auto": "Auto",
+              "manual_heat_recovery": "Ruční s rekuperací tepla",
+              "night": "Noc",
+              "away_home": "Nepřítomnost",
+              "surveillance": "Hlídání",
+              "timed_expulsion": "Časovaný odtah",
+              "expulsion": "Odtah",
+              "intake": "Přívod",
+              "master_slave_flow": "Proudění od Master ke Slave",
+              "slave_master_flow": "Proudění od Slave k Master",
+              "off": "Vypnuto"
+            }
+          }
+        }
+      }
+    },
     "sensor": {
       "air_quality": {
         "name": "Kvalita vzduchu",

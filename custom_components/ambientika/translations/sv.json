@@ -170,6 +170,28 @@
         "name": "Återställ filter"
       }
     },
+    "climate": {
+      "climate": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "smart": "Smart",
+              "auto": "Auto",
+              "manual_heat_recovery": "Manuell med värmeåtervinning",
+              "night": "Natt",
+              "away_home": "Borta",
+              "surveillance": "Övervakning",
+              "timed_expulsion": "Tidsstyrd frånluft",
+              "expulsion": "Frånluft",
+              "intake": "Tilluft",
+              "master_slave_flow": "Flöde från Master till Slave",
+              "slave_master_flow": "Flöde från Slave till Master",
+              "off": "Av"
+            }
+          }
+        }
+      }
+    },
     "sensor": {
       "air_quality": {
         "name": "Luftkvalitet",

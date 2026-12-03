@@ -170,6 +170,28 @@
         "name": "Nulstil filter"
       }
     },
+    "climate": {
+      "climate": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "smart": "Smart",
+              "auto": "Auto",
+              "manual_heat_recovery": "Manuel med varmegenvinding",
+              "night": "Nat",
+              "away_home": "Ude",
+              "surveillance": "Overvågning",
+              "timed_expulsion": "Tidsstyret udsugning",
+              "expulsion": "Udsugning",
+              "intake": "Indblæsning",
+              "master_slave_flow": "Strømning fra Master til Slave",
+              "slave_master_flow": "Strømning fra Slave til Master",
+              "off": "Slukket"
+            }
+          }
+        }
+      }
+    },
     "sensor": {
       "air_quality": {
         "name": "Luftkvalitet",

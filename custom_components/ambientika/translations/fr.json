@@ -170,6 +170,28 @@
         "name": "Réinitialiser le filtre"
       }
     },
+    "climate": {
+      "climate": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "smart": "Smart",
+              "auto": "Auto",
+              "manual_heat_recovery": "Manuel avec récupération de chaleur",
+              "night": "Nuit",
+              "away_home": "Absent",
+              "surveillance": "Surveillance",
+              "timed_expulsion": "Extraction temporisée",
+              "expulsion": "Extraction",
+              "intake": "Insufflation",
+              "master_slave_flow": "Flux du Master vers le Slave",
+              "slave_master_flow": "Flux du Slave vers le Master",
+              "off": "Arrêt"
+            }
+          }
+        }
+      }
+    },
     "sensor": {
       "air_quality": {
         "name": "Qualité de l'air",

@@ -31,6 +31,7 @@ from .const import (
 )
 from .entity import AmbientikaEntity
 from .hub import AmbientikaHub
+from .logic import snake
 from .unique_ids import unique_id
 
 FAN_SPEED_AMBIENTIKA_TO_HVAC = {
@@ -47,6 +48,18 @@ HUMIDITY_LEVEL_TO_INT = {
     HumidityLevel.Moist: 3,
 }
 HUMIDITY_INT_TO_LEVEL = {value: key for key, value in HUMIDITY_LEVEL_TO_INT.items()}
+
+
+def _operating_mode_name(preset_mode: str) -> str | None:
+    """Return the operating mode for a preset key ("manual_heat_recovery")."""
+    return next(
+        (
+            mode.name
+            for mode in writable_members(OperatingMode)
+            if snake(mode.name) == preset_mode
+        ),
+        None,
+    )
 
 
 def _number(value) -> float | int | None:
@@ -139,7 +152,8 @@ class AmbientikaClimate(AmbientikaEntity, ClimateEntity):
     @property
     def preset_modes(self) -> list[str] | None:
         """Returns the list of available operating modes."""
-        return [mode.name for mode in writable_members(OperatingMode)]
+        # Presets use the state keys of the mode select, so they are translated.
+        return [snake(mode.name) for mode in writable_members(OperatingMode)]
 
     @property
     def preset_mode(self) -> str | None:
@@ -150,7 +164,7 @@ class AmbientikaClimate(AmbientikaEntity, ClimateEntity):
         mode = (self._view or self._status)["operating_mode"]
         if is_compat_member(OperatingMode, mode) and mode.name == "None":
             return None
-        return mode.name
+        return snake(mode.name)
 
     @property
     def current_humidity(self) -> int | None:
@@ -220,11 +234,12 @@ class AmbientikaClimate(AmbientikaEntity, ClimateEntity):
         if not self._status:
             return
 
-        if strict_enum_lookup(OperatingMode, preset_mode) is None:
+        operation_mode = _operating_mode_name(preset_mode)
+        if operation_mode is None:
             LOGGER.error("Unknown operating mode %r", preset_mode)
             return
 
-        await self.async_set_device(operation_mode=preset_mode)
+        await self.async_set_device(operation_mode=operation_mode)
 
     async def async_set_fan_mode(self, fan_mode: str) -> None:
         """Set the fan mode."""

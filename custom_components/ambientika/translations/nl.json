@@ -170,6 +170,28 @@
         "name": "Filter resetten"
       }
     },
+    "climate": {
+      "climate": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "smart": "Smart",
+              "auto": "Auto",
+              "manual_heat_recovery": "Handmatig met warmteterugwinning",
+              "night": "Nacht",
+              "away_home": "Afwezig",
+              "surveillance": "Bewaking",
+              "timed_expulsion": "Getimede afvoer",
+              "expulsion": "Afvoer",
+              "intake": "Toevoer",
+              "master_slave_flow": "Stroming van Master naar Slave",
+              "slave_master_flow": "Stroming van Slave naar Master",
+              "off": "Uit"
+            }
+          }
+        }
+      }
+    },
     "sensor": {
       "air_quality": {
         "name": "Luchtkwaliteit",
