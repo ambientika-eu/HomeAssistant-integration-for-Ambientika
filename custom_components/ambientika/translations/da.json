@@ -254,7 +254,7 @@
         }
       },
       "humidity_level": {
-        "name": "Fugtniveau",
+        "name": "Fugttærskel",
         "state": {
           "dry": "Tør (40 %)",
           "normal": "Normal (60 %)",
@@ -321,7 +321,7 @@
         "name": "Ventilatorhastighed (tal)"
       },
       "humidity_level_num": {
-        "name": "Fugtniveau (tal)"
+        "name": "Fugttærskel (tal)"
       },
       "light_sensor_level_num": {
         "name": "Følsomhed for skumringssensor (tal)"
@@ -390,7 +390,7 @@
         }
       },
       "humidity_level": {
-        "name": "Fugtniveau",
+        "name": "Fugttærskel",
         "state": {
           "dry": "Tør (40 %)",
           "normal": "Normal (60 %)",

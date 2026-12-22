@@ -18,13 +18,13 @@ Since version 1.6 the integration shows the same values and follows the same rul
 | Platform | Entity | Description |
 | --- | --- | --- |
 | Climate | named like the unit | Operating mode, fan speed (Night and Turbo are shown, Low/Medium/High can be set), target humidity; shows the room temperature and the relative humidity |
-| Select | Mode, Fan Speed, Humidity Level | The same values as single controls |
+| Select | Mode, Fan Speed, Humidity Threshold | The same values as single controls |
 | Select | Dusk Sensor Sensitivity | Sensitivity of the dusk sensor that switches the unit to its night step: off, low, high. It is a setting, not a brightness reading |
 | Sensor | Temperature, Humidity | Readings of the unit. A single impossible reading is held back; a saturated sensor (above 100 %) reads 100 % |
 | Sensor | Temperature (averaged), Humidity (averaged) | Mean over a sliding window (30 minutes by default). The unit reverses its airflow about every half minute, so a single reading jumps; these values are steady enough for dashboards and thresholds |
 | Sensor | Air Quality | Air quality level |
 | Sensor | Filter Status | good / medium / bad |
-| Sensor | Mode, Fan Speed, Humidity Level, Dusk Sensor Sensitivity | The values the unit reports. For a Slave, Mode is the mode of its zone Master, like in the app |
+| Sensor | Mode, Fan Speed, Humidity Threshold, Dusk Sensor Sensitivity | The values the unit reports. For a Slave, Mode is the mode of its zone Master, like in the app |
 | Sensor | Last Mode | What the unit was doing before its current mode |
 | Binary sensor | Humidity Alarm | Humidity alarm reported by the unit |
 | Binary sensor | Night Mode | Night flag reported by the unit (named Night Alarm up to 1.5; same entity) |

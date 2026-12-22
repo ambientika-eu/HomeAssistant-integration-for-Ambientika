@@ -254,7 +254,7 @@
         }
       },
       "humidity_level": {
-        "name": "Livello di umidità",
+        "name": "Soglia di umidità",
         "state": {
           "dry": "Secco (40 %)",
           "normal": "Normale (60 %)",
@@ -321,7 +321,7 @@
         "name": "Velocità ventola (numero)"
       },
       "humidity_level_num": {
-        "name": "Livello di umidità (numero)"
+        "name": "Soglia di umidità (numero)"
       },
       "light_sensor_level_num": {
         "name": "Sensibilità sensore crepuscolare (numero)"
@@ -390,7 +390,7 @@
         }
       },
       "humidity_level": {
-        "name": "Livello di umidità",
+        "name": "Soglia di umidità",
         "state": {
           "dry": "Secco (40 %)",
           "normal": "Normale (60 %)",

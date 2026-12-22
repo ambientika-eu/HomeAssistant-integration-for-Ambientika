@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Humidity level (11 languages): the select and the sensor show the threshold of the humidity alarm with each level – Dry (40 %), Normal (60 %), Moist (75 %). Only the texts change; the states `dry`, `normal` and `moist` stay the same, so automations are not affected (#3).
+- "Humidity Level" is now called "Humidity Threshold" (11 languages): the select, the sensor and the numeric sensor. The value is the threshold of the humidity alarm, not a measured humidity. Only the names change; the entity IDs of existing installations stay the same, newly added units get IDs based on the new name (#3).
 
 ## 1.6.1 – 2026-12-19
 

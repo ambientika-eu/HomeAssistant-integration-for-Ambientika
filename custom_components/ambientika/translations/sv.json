@@ -254,7 +254,7 @@
         }
       },
       "humidity_level": {
-        "name": "Fuktnivå",
+        "name": "Fukttröskel",
         "state": {
           "dry": "Torr (40 %)",
           "normal": "Normal (60 %)",
@@ -321,7 +321,7 @@
         "name": "Fläkthastighet (tal)"
       },
       "humidity_level_num": {
-        "name": "Fuktnivå (tal)"
+        "name": "Fukttröskel (tal)"
       },
       "light_sensor_level_num": {
         "name": "Känslighet för skymningssensor (tal)"
@@ -390,7 +390,7 @@
         }
       },
       "humidity_level": {
-        "name": "Fuktnivå",
+        "name": "Fukttröskel",
         "state": {
           "dry": "Torr (40 %)",
           "normal": "Normal (60 %)",

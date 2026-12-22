@@ -254,7 +254,7 @@
         }
       },
       "humidity_level": {
-        "name": "Nivel de humedad",
+        "name": "Umbral de humedad",
         "state": {
           "dry": "Seco (40 %)",
           "normal": "Normal (60 %)",
@@ -321,7 +321,7 @@
         "name": "Velocidad del ventilador (número)"
       },
       "humidity_level_num": {
-        "name": "Nivel de humedad (número)"
+        "name": "Umbral de humedad (número)"
       },
       "light_sensor_level_num": {
         "name": "Sensibilidad del sensor crepuscular (número)"
@@ -390,7 +390,7 @@
         }
       },
       "humidity_level": {
-        "name": "Nivel de humedad",
+        "name": "Umbral de humedad",
         "state": {
           "dry": "Seco (40 %)",
           "normal": "Normal (60 %)",

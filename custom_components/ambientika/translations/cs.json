@@ -254,7 +254,7 @@
         }
       },
       "humidity_level": {
-        "name": "Úroveň vlhkosti",
+        "name": "Práh vlhkosti",
         "state": {
           "dry": "Sucho (40 %)",
           "normal": "Normální (60 %)",
@@ -321,7 +321,7 @@
         "name": "Stupeň ventilátoru (číslo)"
       },
       "humidity_level_num": {
-        "name": "Úroveň vlhkosti (číslo)"
+        "name": "Práh vlhkosti (číslo)"
       },
       "light_sensor_level_num": {
         "name": "Citlivost soumrakového senzoru (číslo)"
@@ -390,7 +390,7 @@
         }
       },
       "humidity_level": {
-        "name": "Úroveň vlhkosti",
+        "name": "Práh vlhkosti",
         "state": {
           "dry": "Sucho (40 %)",
           "normal": "Normální (60 %)",

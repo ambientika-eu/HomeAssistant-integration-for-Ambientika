@@ -254,7 +254,7 @@
         }
       },
       "humidity_level": {
-        "name": "Vochtigheidsniveau",
+        "name": "Vochtigheidsdrempel",
         "state": {
           "dry": "Droog (40 %)",
           "normal": "Normaal (60 %)",
@@ -321,7 +321,7 @@
         "name": "Ventilatorsnelheid (getal)"
       },
       "humidity_level_num": {
-        "name": "Vochtigheidsniveau (getal)"
+        "name": "Vochtigheidsdrempel (getal)"
       },
       "light_sensor_level_num": {
         "name": "Gevoeligheid schemersensor (getal)"
@@ -390,7 +390,7 @@
         }
       },
       "humidity_level": {
-        "name": "Vochtigheidsniveau",
+        "name": "Vochtigheidsdrempel",
         "state": {
           "dry": "Droog (40 %)",
           "normal": "Normaal (60 %)",

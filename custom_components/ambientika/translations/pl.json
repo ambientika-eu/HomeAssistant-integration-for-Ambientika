@@ -254,7 +254,7 @@
         }
       },
       "humidity_level": {
-        "name": "Poziom wilgotności",
+        "name": "Próg wilgotności",
         "state": {
           "dry": "Sucho (40 %)",
           "normal": "Normalnie (60 %)",
@@ -321,7 +321,7 @@
         "name": "Prędkość wentylatora (liczba)"
       },
       "humidity_level_num": {
-        "name": "Poziom wilgotności (liczba)"
+        "name": "Próg wilgotności (liczba)"
       },
       "light_sensor_level_num": {
         "name": "Czułość czujnika zmierzchu (liczba)"
@@ -390,7 +390,7 @@
         }
       },
       "humidity_level": {
-        "name": "Poziom wilgotności",
+        "name": "Próg wilgotności",
         "state": {
           "dry": "Sucho (40 %)",
           "normal": "Normalnie (60 %)",

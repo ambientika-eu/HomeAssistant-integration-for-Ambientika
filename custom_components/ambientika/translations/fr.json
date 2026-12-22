@@ -254,7 +254,7 @@
         }
       },
       "humidity_level": {
-        "name": "Niveau d'humidité",
+        "name": "Seuil d'humidité",
         "state": {
           "dry": "Sec (40 %)",
           "normal": "Normal (60 %)",
@@ -321,7 +321,7 @@
         "name": "Vitesse du ventilateur (nombre)"
       },
       "humidity_level_num": {
-        "name": "Niveau d'humidité (nombre)"
+        "name": "Seuil d'humidité (nombre)"
       },
       "light_sensor_level_num": {
         "name": "Sensibilité du capteur crépusculaire (nombre)"
@@ -390,7 +390,7 @@
         }
       },
       "humidity_level": {
-        "name": "Niveau d'humidité",
+        "name": "Seuil d'humidité",
         "state": {
           "dry": "Sec (40 %)",
           "normal": "Normal (60 %)",
