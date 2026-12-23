@@ -359,6 +359,9 @@
       },
       "neuracell_dewpoint_outdoor": {
         "name": "Dauwpunt buiten"
+      },
+      "firmware": {
+        "name": "Firmware"
       }
     },
     "select": {
@@ -406,6 +409,34 @@
           "medium": "Hoog"
         }
       }
+    }
+  },
+  "issues": {
+    "filter": {
+      "title": "{device}: filter reinigen",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Filter reinigen",
+            "description": "{device} meldt dat het filter gereinigd moet worden. Reinig of vervang het filter en bevestig daarna om de filterteller te resetten. Home Assistant controleert of het apparaat de reset heeft uitgevoerd; zo niet, dan verschijnt deze melding opnieuw."
+          }
+        },
+        "abort": {
+          "not_loaded": "De Ambientika-integratie is niet geladen."
+        }
+      }
+    },
+    "filter_slave": {
+      "title": "{device}: filter reinigen",
+      "description": "{device} meldt dat het filter gereinigd moet worden. Het apparaat is een Slave: de cloud kan de filterteller niet wissen, daarom blijft deze melding ook na het reinigen staan. Schakel om het onderhoud vast te leggen de optie ‘Filteronderhoud van Slaves vastleggen’ in (Instellingen > Apparaten & diensten > Ambientika > Configureren > Algemeen) en druk op de knop ‘Filter resetten’ van het apparaat."
+    },
+    "offline": {
+      "title": "{device} heeft geen verbinding",
+      "description": "De Ambientika-cloud heeft al meer dan 30 minuten geen status van {device}. Controleer of het apparaat stroom heeft en de wifi bereikt. Deze melding verdwijnt vanzelf zodra het apparaat zich weer meldt."
+    },
+    "cloud": {
+      "title": "Geen gegevens van de Ambientika-cloud",
+      "description": "Al meer dan 15 minuten kan geen enkel apparaat uit de Ambientika-cloud worden gelezen. Controleer de internetverbinding. Als het wachtwoord van de Ambientika-app is gewijzigd, verwijder dan de integratie en voeg deze opnieuw toe. Deze melding verdwijnt vanzelf zodra de cloud weer antwoordt."
     }
   }
 }

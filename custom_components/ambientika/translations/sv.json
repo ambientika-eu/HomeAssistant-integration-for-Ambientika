@@ -359,6 +359,9 @@
       },
       "neuracell_dewpoint_outdoor": {
         "name": "Daggpunkt ute"
+      },
+      "firmware": {
+        "name": "Firmware"
       }
     },
     "select": {
@@ -406,6 +409,34 @@
           "medium": "Hög"
         }
       }
+    }
+  },
+  "issues": {
+    "filter": {
+      "title": "{device}: rengör filtret",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Rengör filtret",
+            "description": "{device} meddelar att filtret behöver rengöras. Rengör eller byt filtret och bekräfta sedan för att nollställa filterräknaren. Home Assistant kontrollerar om enheten har utfört återställningen; om inte visas det här meddelandet igen."
+          }
+        },
+        "abort": {
+          "not_loaded": "Ambientika-integrationen är inte laddad."
+        }
+      }
+    },
+    "filter_slave": {
+      "title": "{device}: rengör filtret",
+      "description": "{device} meddelar att filtret behöver rengöras. Enheten är en Slave: molnet kan inte nollställa dess filterräknare, så det här meddelandet står kvar även efter rengöringen. För att registrera underhållet slår du på alternativet ”Registrera filterunderhåll för Slaves” (Inställningar > Enheter och tjänster > Ambientika > Konfigurera > Allmänt) och trycker på enhetens knapp ”Återställ filter”."
+    },
+    "offline": {
+      "title": "{device} saknar anslutning",
+      "description": "Ambientika-molnet har inte haft någon status från {device} på mer än 30 minuter. Kontrollera att enheten har ström och att wifi når fram till den. Meddelandet försvinner av sig självt när enheten hör av sig igen."
+    },
+    "cloud": {
+      "title": "Inga data från Ambientika-molnet",
+      "description": "På mer än 15 minuter har ingen enhet kunnat läsas från Ambientika-molnet. Kontrollera internetanslutningen. Om lösenordet i Ambientika-appen har ändrats tar du bort integrationen och lägger till den igen. Meddelandet försvinner av sig självt när molnet svarar igen."
     }
   }
 }

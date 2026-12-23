@@ -18,6 +18,7 @@ def device_info(device: Device) -> dict:
         "manufacturer": "SUEDWIND",
         "model": "Ambientika",
         "serial_number": device.serial_number,
+        "sw_version": getattr(device, "firmware", {}).get("controller"),
     }
 
 

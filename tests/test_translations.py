@@ -10,6 +10,7 @@ from __future__ import annotations
 import importlib.util
 import json
 from pathlib import Path
+from string import Formatter
 import sys
 
 import pytest
@@ -76,8 +77,18 @@ def test_texts(language: str) -> None:
         assert text, key
         assert text == text.strip(), key
         assert "  " not in text, key
-        assert "{" not in text, key
-        assert "}" not in text, key
+        allowed = {"device"} if key.startswith("issues.") else set()
+        assert {name for _, name, _, _ in Formatter().parse(text) if name} <= allowed, (
+            key
+        )
+
+
+@pytest.mark.parametrize("language", LANGUAGES)
+def test_placeholders_as_in_english(language: str) -> None:
+    """The name of the unit stands in every language where it does in English."""
+    english = dict(flat(load("en")))
+    for key, text in flat(load(language)):
+        assert text.count("{device}") == english[key].count("{device}"), key
 
 
 @pytest.mark.parametrize("language", LANGUAGES)

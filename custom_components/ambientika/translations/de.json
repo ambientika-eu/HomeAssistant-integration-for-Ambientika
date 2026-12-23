@@ -359,6 +359,9 @@
       },
       "neuracell_dewpoint_outdoor": {
         "name": "Taupunkt außen"
+      },
+      "firmware": {
+        "name": "Firmware"
       }
     },
     "select": {
@@ -406,6 +409,34 @@
           "medium": "Hoch"
         }
       }
+    }
+  },
+  "issues": {
+    "filter": {
+      "title": "{device}: Filter reinigen",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Filter reinigen",
+            "description": "{device} meldet, dass der Filter gereinigt werden muss. Reinigen oder wechseln Sie den Filter und bestätigen Sie dann, um den Filterzähler zurückzusetzen. Home Assistant prüft, ob das Gerät den Reset ausgeführt hat; falls nicht, erscheint diese Meldung wieder."
+          }
+        },
+        "abort": {
+          "not_loaded": "Die Ambientika-Integration ist nicht geladen."
+        }
+      }
+    },
+    "filter_slave": {
+      "title": "{device}: Filter reinigen",
+      "description": "{device} meldet, dass der Filter gereinigt werden muss. Das Gerät ist ein Slave: Die Cloud kann seinen Filterzähler nicht löschen, daher bleibt diese Meldung auch nach der Reinigung stehen. Um die Wartung festzuhalten, schalten Sie die Option „Filterwartung von Slaves quittieren“ ein (Einstellungen > Geräte & Dienste > Ambientika > Konfigurieren > Allgemein) und drücken Sie die Taste „Filter zurücksetzen“ des Geräts."
+    },
+    "offline": {
+      "title": "{device} hat keine Verbindung",
+      "description": "Die Ambientika-Cloud hat seit mehr als 30 Minuten keinen Status von {device}. Prüfen Sie, ob das Gerät Strom hat und das WLAN erreicht. Diese Meldung verschwindet von selbst, sobald sich das Gerät wieder meldet."
+    },
+    "cloud": {
+      "title": "Keine Daten aus der Ambientika-Cloud",
+      "description": "Seit mehr als 15 Minuten konnte kein Gerät aus der Ambientika-Cloud gelesen werden. Prüfen Sie die Internetverbindung. Falls das Passwort in der Ambientika App geändert wurde, entfernen Sie die Integration und fügen Sie sie neu hinzu. Diese Meldung verschwindet von selbst, sobald die Cloud wieder antwortet."
     }
   }
 }

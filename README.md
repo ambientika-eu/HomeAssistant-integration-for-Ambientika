@@ -36,6 +36,33 @@ Every entity is tied to the serial number of its unit. A unit can be renamed in 
 
 The status of every unit is read from the Ambientika cloud once every 30 seconds and shared by all its entities. A unit keeps its last values until three readings in a row have failed; then it is shown as unavailable until it answers again, and the log says so once.
 
+Units whose firmware versions the cloud names also get the diagnostic sensor Firmware (controller, with the radio module as attributes).
+
+### Messages under Settings > Repairs
+
+| Message | When |
+| --- | --- |
+| Clean the filter | The unit reports the filter status bad. After cleaning, the message resets the filter counter; if the reset did not take, it comes back. For a Slave it says how to record the maintenance |
+| No connection | The cloud has had no status of the unit for more than 30 minutes |
+| No data from the Ambientika cloud | No unit could be read for more than 15 minutes |
+
+The messages go away by themselves once the problem is gone. A message you do not need, for example for a unit you have switched off for the season, can be ignored there.
+
+Every message that appears or goes away also fires the event `ambientika_alert` (`type`: `filter`, `offline` or `cloud`; `device`, `serial_number`, `active`), for example for a notification:
+
+```yaml
+triggers:
+  - trigger: event
+    event_type: ambientika_alert
+    event_data:
+      active: true
+actions:
+  - action: notify.notify
+    data:
+      title: Ambientika
+      message: "{{ trigger.event.data.type }} {{ trigger.event.data.device or '' }}"
+```
+
 ### Master and Slaves
 
 - A Slave runs with the Master of its zone. Set the mode on the Master. A mode set on a Slave is sent to it, but the Slave keeps following its Master.
@@ -158,6 +185,6 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## License and credits
 
-MIT License, see [LICENSE](LICENSE). This integration is based on the original community integration (`ambientika/HomeAssistant-integration-for-Ambientika`) and the integration blueprint by Joakim Sørensen. Thanks to everyone who contributed.
+MIT License, see [LICENSE](LICENSE). This integration is based on the original community integration (`ambientika/HomeAssistant-integration-for-Ambientika`) and the integration blueprint by Joakim Sørensen. The messages under Repairs and the firmware versions follow [Ambientika Plus](https://github.com/trapassati/ambientika-plus) by Andrea Saino (MIT). Thanks to everyone who contributed.
 
 Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).

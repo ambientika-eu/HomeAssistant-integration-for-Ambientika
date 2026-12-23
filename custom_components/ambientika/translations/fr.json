@@ -359,6 +359,9 @@
       },
       "neuracell_dewpoint_outdoor": {
         "name": "Point de rosée extérieur"
+      },
+      "firmware": {
+        "name": "Firmware"
       }
     },
     "select": {
@@ -406,6 +409,34 @@
           "medium": "Haute"
         }
       }
+    }
+  },
+  "issues": {
+    "filter": {
+      "title": "{device} : nettoyer le filtre",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Nettoyer le filtre",
+            "description": "{device} signale que son filtre doit être nettoyé. Nettoyez ou remplacez le filtre, puis validez pour remettre le compteur du filtre à zéro. Home Assistant vérifie si l'unité a exécuté la réinitialisation ; sinon, ce message réapparaît."
+          }
+        },
+        "abort": {
+          "not_loaded": "L'intégration Ambientika n'est pas chargée."
+        }
+      }
+    },
+    "filter_slave": {
+      "title": "{device} : nettoyer le filtre",
+      "description": "{device} signale que son filtre doit être nettoyé. L'unité est un Slave : le cloud ne peut pas remettre son compteur de filtre à zéro, ce message reste donc affiché même après le nettoyage. Pour enregistrer l'entretien, activez l'option « Enregistrer l'entretien du filtre des Slaves » (Paramètres > Appareils et services > Ambientika > Configurer > Général) et appuyez sur le bouton « Réinitialiser le filtre » de l'unité."
+    },
+    "offline": {
+      "title": "{device} n'est pas connecté",
+      "description": "Le cloud Ambientika n'a reçu aucun état de {device} depuis plus de 30 minutes. Vérifiez que l'unité est alimentée et que le Wi-Fi l'atteint. Ce message disparaît de lui-même dès que l'unité répond à nouveau."
+    },
+    "cloud": {
+      "title": "Aucune donnée du cloud Ambientika",
+      "description": "Aucune unité n'a pu être lue depuis le cloud Ambientika depuis plus de 15 minutes. Vérifiez la connexion Internet. Si le mot de passe de l'application Ambientika a été modifié, supprimez l'intégration et ajoutez-la à nouveau. Ce message disparaît de lui-même dès que le cloud répond à nouveau."
     }
   }
 }

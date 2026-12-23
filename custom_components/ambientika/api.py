@@ -6,11 +6,12 @@ Ambientika API: https://app.ambientika.eu:4521/swagger/index.html.
 
 import asyncio
 
-from returns.result import Failure
+from returns.result import Failure, Success
 
 from ambientika_py import authenticate, Device
 
 from .const import DEFAULT_HOST, LOGGER, REQUEST_TIMEOUT
+from .logic import find_firmware
 
 # HTTP status codes with which the cloud turns down user name and password.
 SIGN_IN_REJECTED = (400, 401, 403)
@@ -37,6 +38,28 @@ def status_code(result) -> int | None:
         return None
     code = error.get("status_code")
     return code if isinstance(code, int) else None
+
+
+def _keep_answers(api_client) -> list:
+    """Return a list that fills with the answers about the houses.
+
+    ambientika_py leaves out the firmware versions. They are taken from the
+    same answers, so the cloud is not asked a second time.
+    """
+    answers: list = []
+    api = getattr(api_client, "_api", None)
+    if api is None:
+        return answers
+    get = api.get
+
+    async def keep(path, params=None):
+        result = await get(path, params or {})
+        if path.startswith("house/") and isinstance(result, Success):
+            answers.append(result.unwrap())
+        return result
+
+    api.get = keep
+    return answers
 
 
 class AmbientikaApiClient:
@@ -79,6 +102,7 @@ class AmbientikaApiClient:
                 f"The Ambientika cloud answered the sign-in with HTTP status {code}"
             )
         api_client = authenticator.unwrap()
+        answers = _keep_answers(api_client)
 
         try:
             LOGGER.debug("fetching houses.")
@@ -106,12 +130,14 @@ class AmbientikaApiClient:
         try:
             # TODO: write tests
             LOGGER.debug("fetching devices.")
+            firmware = find_firmware(*answers)
             devices = []
             for house in houses.unwrap():
                 for room in house.rooms:
                     for device in room.devices:
                         # The zone index is unique only within one house.
                         device.house_id = getattr(house, "id", None)
+                        device.firmware = firmware.get(device.serial_number, {})
                         devices.append(device)
             return devices
         except Exception as exception:

@@ -31,6 +31,7 @@ from returns.result import Failure, Success
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
@@ -44,6 +45,7 @@ from .neuracell import (
     TIMED_MODE,
     NeuraCellXController,
 )
+from .problems import Problems
 from .neuracell_ha import NeuraCellConfig, NeuraCellHost, NeuraCellInputs
 
 from .api import (
@@ -196,6 +198,7 @@ class AmbientikaHub(DataUpdateCoordinator[dict[str, DeviceStatus | None]]):
         # only read, never shown or controlled as ventilation units.
         self.radon_device: Device | None = None
         self.dewpoint_device: Device | None = None
+        self.problems = Problems(hass, self)
         self._sign_in_lock = asyncio.Lock()
         self._sign_in_not_before = 0.0
         self._sign_in_failing = False
@@ -355,8 +358,10 @@ class AmbientikaHub(DataUpdateCoordinator[dict[str, DeviceStatus | None]]):
             if not token:
                 self._sign_in_not_before = time.monotonic() + SIGN_IN_RETRY
                 return False
+            firmware = {unit.serial_number: unit.firmware for unit in fresh}
             for known in self.devices:
                 known.api.token = token
+                self._take_firmware(known, firmware.get(known.serial_number))
             device.api.token = token
             self._sign_in_not_before = time.monotonic() + SIGN_IN_INTERVAL
             self._sign_in_failing = False
@@ -364,6 +369,19 @@ class AmbientikaHub(DataUpdateCoordinator[dict[str, DeviceStatus | None]]):
                 "The sign-in to the Ambientika cloud had expired, signed in again"
             )
             return True
+
+    @callback
+    def _take_firmware(self, device: Device, firmware: dict[str, str] | None) -> None:
+        """Take over the firmware versions that came with a new sign-in."""
+        if not firmware or firmware == device.firmware:
+            return
+        device.firmware = firmware
+        registry = dr.async_get(self.hass)
+        entry = registry.async_get_device(identifiers={(DOMAIN, device.serial_number)})
+        if entry is not None:
+            registry.async_update_device(
+                entry.id, sw_version=firmware.get("controller")
+            )
 
     async def _async_read(self, device: Device) -> Reading:
         """Ask the cloud for the status of one unit."""
@@ -509,8 +527,17 @@ class AmbientikaHub(DataUpdateCoordinator[dict[str, DeviceStatus | None]]):
             self._log_topology()
         except Exception as error:  # noqa: BLE001
             LOGGER.debug("zone topology not logged: %s", error)
+        self._update_problems()
         await self._async_neuracell_cycle()
         return dict(self._statuses)
+
+    @callback
+    def _update_problems(self) -> None:
+        try:
+            self.problems.async_update()
+        except Exception as error:  # noqa: BLE001
+            # A message must never stop the reading of the units.
+            LOGGER.warning("The repair messages could not be updated: %s", error)
 
     async def async_refresh_unit(self, device: Device, *, join: bool = True) -> None:
         """Read the status of one unit now and show it.
@@ -1378,6 +1405,7 @@ class AmbientikaHub(DataUpdateCoordinator[dict[str, DeviceStatus | None]]):
                 self._save_store()
             record = self._reset_log.setdefault(serial, {})
             record["result"], record["result_at"] = state, time.time()
+            self._update_problems()
             self.async_update_listeners()
 
         task.add_done_callback(done)

@@ -222,6 +222,8 @@ async def async_setup_entry(
         entities.append(FilterResetStatusSensor(device, hub))
         entities.append(LastStatusSensor(device, hub))
         entities.append(FailedReadingsSensor(device, hub))
+        if device.firmware:
+            entities.append(FirmwareSensor(device, hub))
         if hub.soft_reset:
             entities.extend(
                 ValueSensor(device, hub, description) for description in ACK_SENSORS
@@ -430,6 +432,32 @@ class FailedReadingsSensor(DiagnosticSensor):
         diag.pop("last_status")
         diag.pop("poll_failures_total")
         return diag
+
+
+class FirmwareSensor(DiagnosticSensor):
+    """The firmware versions, for units whose versions the cloud names."""
+
+    _attr_translation_key = "firmware"
+    _attr_icon = "mdi:chip"
+
+    def __init__(self, device, hub: AmbientikaHub):
+        """Initialize the sensor."""
+        super().__init__(device, hub)
+        self._attr_unique_id = unique_id(device.serial_number, "firmware")
+
+    @property
+    def native_value(self):
+        """Version of the controller."""
+        return self._device.firmware.get("controller")
+
+    @property
+    def extra_state_attributes(self):
+        """Versions of the radio module."""
+        firmware = self._device.firmware
+        return {
+            "radio": firmware.get("radio"),
+            "radio_at": firmware.get("radio_at"),
+        }
 
 
 NEURACELL_SENSORS = {

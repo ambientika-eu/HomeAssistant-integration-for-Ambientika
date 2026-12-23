@@ -359,6 +359,9 @@
       },
       "neuracell_dewpoint_outdoor": {
         "name": "Dew Point Outdoor"
+      },
+      "firmware": {
+        "name": "Firmware"
       }
     },
     "select": {
@@ -406,6 +409,34 @@
           "medium": "High"
         }
       }
+    }
+  },
+  "issues": {
+    "filter": {
+      "title": "{device}: clean the filter",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Clean the filter",
+            "description": "{device} reports that its filter needs cleaning. Clean or replace the filter, then select Submit to reset the filter counter. Home Assistant checks whether the unit has carried out the reset; if not, this message comes back."
+          }
+        },
+        "abort": {
+          "not_loaded": "The Ambientika integration is not loaded."
+        }
+      }
+    },
+    "filter_slave": {
+      "title": "{device}: clean the filter",
+      "description": "{device} reports that its filter needs cleaning. The unit is a Slave: the cloud cannot clear its filter counter, so this message stays even after cleaning. To record the maintenance, switch on the option “Record the filter maintenance of Slaves” (Settings > Devices & services > Ambientika > Configure > General) and press the button “Filter Reset” of the unit."
+    },
+    "offline": {
+      "title": "{device} has no connection",
+      "description": "The Ambientika cloud has had no status of {device} for more than 30 minutes. Check that the unit has power and that the Wi-Fi reaches it. This message goes away by itself when the unit reports again."
+    },
+    "cloud": {
+      "title": "No data from the Ambientika cloud",
+      "description": "No unit could be read from the Ambientika cloud for more than 15 minutes. Check the internet connection. If the password in the Ambientika app was changed, remove the integration and add it again. This message goes away by itself when the cloud answers again."
     }
   }
 }

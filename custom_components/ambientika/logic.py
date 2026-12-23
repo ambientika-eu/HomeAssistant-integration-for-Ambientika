@@ -15,9 +15,11 @@ This module has no Home Assistant imports.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from logging import Logger
 import math
 import time
+from typing import Any
 import unicodedata
 
 # Plausibility of the two measured values. Values outside the hard limits are
@@ -534,3 +536,111 @@ class Measurements:
             held_map[serial] = value
             return value
         return held
+
+
+# ----- firmware versions -----
+FIRMWARE_FIELDS = {
+    "microFwVersion": "controller",
+    "radioFwVersion": "radio",
+    "radioAtCommandsFwVersion": "radio_at",
+}
+
+
+def find_firmware(*answers: Any) -> dict[str, dict[str, str]]:
+    """Return the firmware versions by serial number.
+
+    The answers of the cloud about the houses are searched as a whole: which of
+    them carries the versions, and how deep, is not documented. The first
+    version found for a unit counts.
+    """
+    found: dict[str, dict[str, str]] = {}
+
+    def search(node: Any) -> None:
+        if isinstance(node, dict):
+            serial = node.get("serialNumber")
+            if isinstance(serial, str):
+                for field, name in FIRMWARE_FIELDS.items():
+                    value = node.get(field)
+                    if isinstance(value, str | int | float) and str(value).strip():
+                        found.setdefault(serial, {}).setdefault(
+                            name, str(value).strip()
+                        )
+            for child in node.values():
+                search(child)
+        elif isinstance(node, list):
+            for child in node:
+                search(child)
+
+    for answer in answers:
+        search(answer)
+    return found
+
+
+# ----- problems that need the user -----
+PROBLEM_FILTER = "filter"
+PROBLEM_FILTER_SLAVE = "filter_slave"
+PROBLEM_OFFLINE = "offline"
+PROBLEM_CLOUD = "cloud"
+# Seconds a problem has to last before it is shown.
+OFFLINE_AFTER_S = 1800.0
+CLOUD_DOWN_AFTER_S = 900.0
+
+
+@dataclass(frozen=True)
+class UnitReading:
+    """What the last readings say about one unit."""
+
+    serial: str
+    # False once the unit counts as unavailable
+    answers: bool
+    # the cloud answers, but has no status of this unit
+    not_reported: bool = False
+    filter_bad: bool = False
+    # a Slave whose counter the cloud cannot clear and whose maintenance is not
+    # recorded either
+    filter_stuck: bool = False
+    # a filter reset is under way
+    resetting: bool = False
+
+
+class ProblemTracker:
+    """Decides which problems are shown to the user.
+
+    The idea and the times come from Ambientika Plus by Andrea Saino (MIT).
+    """
+
+    def __init__(self) -> None:
+        """Start without a problem."""
+        self._offline_since: dict[str, float] = {}
+        self._cloud_down_since: float | None = None
+        self._shown: set[tuple[str, str | None]] = set()
+
+    def update(
+        self, readings: list[UnitReading], now: float
+    ) -> set[tuple[str, str | None]]:
+        """Return the problems to show as (kind, serial number)."""
+        if readings and not any(r.answers or r.not_reported for r in readings):
+            # Without the cloud nothing is known about the units: their
+            # problems stay as they are until it answers again.
+            if self._cloud_down_since is None:
+                self._cloud_down_since = now
+            if now - self._cloud_down_since >= CLOUD_DOWN_AFTER_S:
+                self._shown = self._shown | {(PROBLEM_CLOUD, None)}
+            return set(self._shown)
+        self._cloud_down_since = None
+        shown: set[tuple[str, str | None]] = set()
+        for unit in readings:
+            before = {kind for kind, serial in self._shown if serial == unit.serial}
+            if not unit.answers:
+                since = self._offline_since.setdefault(unit.serial, now)
+                if now - since >= OFFLINE_AFTER_S:
+                    shown.add((PROBLEM_OFFLINE, unit.serial))
+                # The filter has not become clean by the unit being away.
+                shown |= {(k, unit.serial) for k in before if k != PROBLEM_OFFLINE}
+                continue
+            self._offline_since.pop(unit.serial, None)
+            if unit.filter_bad and not unit.resetting:
+                kind = PROBLEM_FILTER_SLAVE if unit.filter_stuck else PROBLEM_FILTER
+                shown.add((kind, unit.serial))
+        self._shown = shown
+        return set(shown)

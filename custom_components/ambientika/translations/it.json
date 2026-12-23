@@ -359,6 +359,9 @@
       },
       "neuracell_dewpoint_outdoor": {
         "name": "Punto di rugiada esterno"
+      },
+      "firmware": {
+        "name": "Firmware"
       }
     },
     "select": {
@@ -406,6 +409,34 @@
           "medium": "Alta"
         }
       }
+    }
+  },
+  "issues": {
+    "filter": {
+      "title": "{device}: pulire il filtro",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Pulire il filtro",
+            "description": "{device} segnala che il filtro va pulito. Pulire o sostituire il filtro, poi confermare per azzerare il contatore del filtro. Home Assistant controlla se l'unità ha eseguito il reset; in caso contrario questo avviso ricompare."
+          }
+        },
+        "abort": {
+          "not_loaded": "L'integrazione Ambientika non è caricata."
+        }
+      }
+    },
+    "filter_slave": {
+      "title": "{device}: pulire il filtro",
+      "description": "{device} segnala che il filtro va pulito. L'unità è uno Slave: il cloud non può azzerare il suo contatore del filtro, quindi questo avviso resta anche dopo la pulizia. Per registrare la manutenzione, attivare l'opzione “Registra la manutenzione del filtro degli Slave” (Impostazioni > Dispositivi e servizi > Ambientika > Configura > Generale) e premere il pulsante “Reset filtro” dell'unità."
+    },
+    "offline": {
+      "title": "{device} non è connesso",
+      "description": "Il cloud Ambientika non riceve lo stato di {device} da più di 30 minuti. Controllare che l'unità sia alimentata e che il Wi-Fi la raggiunga. Questo avviso scompare da solo quando l'unità si fa di nuovo sentire."
+    },
+    "cloud": {
+      "title": "Nessun dato dal cloud Ambientika",
+      "description": "Da più di 15 minuti non è possibile leggere alcuna unità dal cloud Ambientika. Controllare la connessione a Internet. Se la password dell'app Ambientika è stata cambiata, rimuovere l'integrazione e aggiungerla di nuovo. Questo avviso scompare da solo quando il cloud risponde di nuovo."
     }
   }
 }

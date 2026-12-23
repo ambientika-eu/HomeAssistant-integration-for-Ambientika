@@ -359,6 +359,9 @@
       },
       "neuracell_dewpoint_outdoor": {
         "name": "Punkt rosy na zewnątrz"
+      },
+      "firmware": {
+        "name": "Firmware"
       }
     },
     "select": {
@@ -406,6 +409,34 @@
           "medium": "Wysoka"
         }
       }
+    }
+  },
+  "issues": {
+    "filter": {
+      "title": "{device}: wyczyść filtr",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Wyczyść filtr",
+            "description": "{device} zgłasza, że filtr wymaga czyszczenia. Wyczyść lub wymień filtr, a następnie zatwierdź, aby wyzerować licznik filtra. Home Assistant sprawdza, czy urządzenie wykonało reset; jeśli nie, ten komunikat pojawi się ponownie."
+          }
+        },
+        "abort": {
+          "not_loaded": "Integracja Ambientika nie jest załadowana."
+        }
+      }
+    },
+    "filter_slave": {
+      "title": "{device}: wyczyść filtr",
+      "description": "{device} zgłasza, że filtr wymaga czyszczenia. Urządzenie jest typu Slave: chmura nie może wyzerować jego licznika filtra, dlatego ten komunikat pozostaje także po czyszczeniu. Aby odnotować konserwację, włącz opcję „Odnotuj konserwację filtra urządzeń Slave” (Ustawienia > Urządzenia i usługi > Ambientika > Konfiguruj > Ogólne) i naciśnij przycisk „Reset filtra” urządzenia."
+    },
+    "offline": {
+      "title": "{device} nie ma połączenia",
+      "description": "Chmura Ambientika od ponad 30 minut nie ma statusu urządzenia {device}. Sprawdź, czy urządzenie ma zasilanie i czy dociera do niego Wi-Fi. Ten komunikat zniknie sam, gdy urządzenie znów się zgłosi."
+    },
+    "cloud": {
+      "title": "Brak danych z chmury Ambientika",
+      "description": "Od ponad 15 minut nie można odczytać żadnego urządzenia z chmury Ambientika. Sprawdź połączenie z Internetem. Jeśli hasło w aplikacji Ambientika zostało zmienione, usuń integrację i dodaj ją ponownie. Ten komunikat zniknie sam, gdy chmura znów odpowie."
     }
   }
 }

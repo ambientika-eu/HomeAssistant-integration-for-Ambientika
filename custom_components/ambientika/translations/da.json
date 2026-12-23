@@ -359,6 +359,9 @@
       },
       "neuracell_dewpoint_outdoor": {
         "name": "Dugpunkt ude"
+      },
+      "firmware": {
+        "name": "Firmware"
       }
     },
     "select": {
@@ -406,6 +409,34 @@
           "medium": "Høj"
         }
       }
+    }
+  },
+  "issues": {
+    "filter": {
+      "title": "{device}: rengør filteret",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Rengør filteret",
+            "description": "{device} melder, at filteret skal rengøres. Rengør eller udskift filteret, og bekræft derefter for at nulstille filtertælleren. Home Assistant kontrollerer, om enheden har udført nulstillingen; hvis ikke, vises denne meddelelse igen."
+          }
+        },
+        "abort": {
+          "not_loaded": "Ambientika-integrationen er ikke indlæst."
+        }
+      }
+    },
+    "filter_slave": {
+      "title": "{device}: rengør filteret",
+      "description": "{device} melder, at filteret skal rengøres. Enheden er en Slave: skyen kan ikke nulstille dens filtertæller, så denne meddelelse bliver stående også efter rengøringen. For at registrere vedligeholdelsen skal du slå indstillingen “Registrer filtervedligeholdelse for Slaves” til (Indstillinger > Enheder & tjenester > Ambientika > Konfigurer > Generelt) og trykke på enhedens knap “Nulstil filter”."
+    },
+    "offline": {
+      "title": "{device} har ingen forbindelse",
+      "description": "Ambientika-skyen har ikke haft en status fra {device} i mere end 30 minutter. Kontrollér, at enheden har strøm, og at wi-fi når frem til den. Meddelelsen forsvinder af sig selv, når enheden melder sig igen."
+    },
+    "cloud": {
+      "title": "Ingen data fra Ambientika-skyen",
+      "description": "I mere end 15 minutter har ingen enhed kunnet aflæses fra Ambientika-skyen. Kontrollér internetforbindelsen. Hvis adgangskoden i Ambientika-appen er ændret, skal du fjerne integrationen og tilføje den igen. Meddelelsen forsvinder af sig selv, når skyen svarer igen."
     }
   }
 }

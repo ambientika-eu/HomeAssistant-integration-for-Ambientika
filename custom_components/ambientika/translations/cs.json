@@ -359,6 +359,9 @@
       },
       "neuracell_dewpoint_outdoor": {
         "name": "Rosný bod venku"
+      },
+      "firmware": {
+        "name": "Firmware"
       }
     },
     "select": {
@@ -406,6 +409,34 @@
           "medium": "Vysoká"
         }
       }
+    }
+  },
+  "issues": {
+    "filter": {
+      "title": "{device}: vyčistit filtr",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Vyčistit filtr",
+            "description": "{device} hlásí, že je třeba vyčistit filtr. Vyčistěte nebo vyměňte filtr a poté potvrďte vynulování počitadla filtru. Home Assistant zkontroluje, zda jednotka reset provedla; pokud ne, toto hlášení se znovu objeví."
+          }
+        },
+        "abort": {
+          "not_loaded": "Integrace Ambientika není načtena."
+        }
+      }
+    },
+    "filter_slave": {
+      "title": "{device}: vyčistit filtr",
+      "description": "{device} hlásí, že je třeba vyčistit filtr. Jednotka je typu Slave: cloud nedokáže vynulovat její počitadlo filtru, proto toto hlášení zůstává i po vyčištění. Chcete-li údržbu zaznamenat, zapněte možnost „Zaznamenat údržbu filtru jednotek Slave“ (Nastavení > Zařízení a služby > Ambientika > Nastavit > Obecné) a stiskněte tlačítko „Reset filtru“ jednotky."
+    },
+    "offline": {
+      "title": "{device} nemá spojení",
+      "description": "Cloud Ambientika nemá stav jednotky {device} déle než 30 minut. Zkontrolujte, zda má jednotka napájení a zda k ní dosáhne Wi-Fi. Toto hlášení samo zmizí, jakmile se jednotka znovu ohlásí."
+    },
+    "cloud": {
+      "title": "Žádná data z cloudu Ambientika",
+      "description": "Déle než 15 minut nelze z cloudu Ambientika načíst žádnou jednotku. Zkontrolujte připojení k internetu. Pokud bylo změněno heslo v aplikaci Ambientika, odeberte integraci a přidejte ji znovu. Toto hlášení samo zmizí, jakmile cloud znovu odpoví."
     }
   }
 }

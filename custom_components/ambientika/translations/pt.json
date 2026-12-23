@@ -359,6 +359,9 @@
       },
       "neuracell_dewpoint_outdoor": {
         "name": "Ponto de orvalho exterior"
+      },
+      "firmware": {
+        "name": "Firmware"
       }
     },
     "select": {
@@ -406,6 +409,34 @@
           "medium": "Alta"
         }
       }
+    }
+  },
+  "issues": {
+    "filter": {
+      "title": "{device}: limpar o filtro",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Limpar o filtro",
+            "description": "{device} indica que o filtro precisa de ser limpo. Limpe ou substitua o filtro e confirme para repor o contador do filtro. O Home Assistant verifica se a unidade executou a reposição; caso contrário, este aviso volta a aparecer."
+          }
+        },
+        "abort": {
+          "not_loaded": "A integração Ambientika não está carregada."
+        }
+      }
+    },
+    "filter_slave": {
+      "title": "{device}: limpar o filtro",
+      "description": "{device} indica que o filtro precisa de ser limpo. A unidade é um Slave: a nuvem não consegue limpar o seu contador do filtro, por isso este aviso permanece mesmo depois da limpeza. Para registar a manutenção, ative a opção “Registar a manutenção do filtro dos Slaves” (Configurações > Dispositivos e serviços > Ambientika > Configurar > Geral) e prima o botão “Repor filtro” da unidade."
+    },
+    "offline": {
+      "title": "{device} não tem ligação",
+      "description": "A nuvem Ambientika não recebe o estado de {device} há mais de 30 minutos. Verifique se a unidade tem corrente e se o Wi-Fi chega até ela. Este aviso desaparece sozinho quando a unidade voltar a responder."
+    },
+    "cloud": {
+      "title": "Sem dados da nuvem Ambientika",
+      "description": "Há mais de 15 minutos que não é possível ler nenhuma unidade da nuvem Ambientika. Verifique a ligação à Internet. Se a palavra-passe da aplicação Ambientika foi alterada, remova a integração e adicione-a novamente. Este aviso desaparece sozinho quando a nuvem voltar a responder."
     }
   }
 }

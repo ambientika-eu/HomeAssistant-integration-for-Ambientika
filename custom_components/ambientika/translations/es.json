@@ -359,6 +359,9 @@
       },
       "neuracell_dewpoint_outdoor": {
         "name": "Punto de rocío exterior"
+      },
+      "firmware": {
+        "name": "Firmware"
       }
     },
     "select": {
@@ -406,6 +409,34 @@
           "medium": "Alta"
         }
       }
+    }
+  },
+  "issues": {
+    "filter": {
+      "title": "{device}: limpiar el filtro",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Limpiar el filtro",
+            "description": "{device} indica que hay que limpiar el filtro. Limpie o sustituya el filtro y confirme para poner a cero el contador del filtro. Home Assistant comprueba si la unidad ha ejecutado el restablecimiento; si no, este aviso vuelve a aparecer."
+          }
+        },
+        "abort": {
+          "not_loaded": "La integración Ambientika no está cargada."
+        }
+      }
+    },
+    "filter_slave": {
+      "title": "{device}: limpiar el filtro",
+      "description": "{device} indica que hay que limpiar el filtro. La unidad es un Slave: la nube no puede borrar su contador de filtro, por lo que este aviso permanece incluso después de la limpieza. Para registrar el mantenimiento, active la opción «Registrar el mantenimiento del filtro de los Slaves» (Configuración > Dispositivos y servicios > Ambientika > Configurar > General) y pulse el botón «Restablecer filtro» de la unidad."
+    },
+    "offline": {
+      "title": "{device} no tiene conexión",
+      "description": "La nube de Ambientika no recibe el estado de {device} desde hace más de 30 minutos. Compruebe que la unidad tiene corriente y que le llega el wifi. Este aviso desaparece solo cuando la unidad vuelve a responder."
+    },
+    "cloud": {
+      "title": "Sin datos de la nube de Ambientika",
+      "description": "Desde hace más de 15 minutos no se puede leer ninguna unidad de la nube de Ambientika. Compruebe la conexión a Internet. Si se ha cambiado la contraseña de la aplicación Ambientika, elimine la integración y añádala de nuevo. Este aviso desaparece solo cuando la nube vuelve a responder."
     }
   }
 }

@@ -3,6 +3,7 @@
   "name": "Ambientika for Home Assistant",
   "codeowners": ["@ambientika-eu"],
   "config_flow": true,
+  "dependencies": ["repairs"],
   "documentation": "https://github.com/ambientika-eu/HomeAssistant-integration-for-Ambientika/blob/main/README.md",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/ambientika-eu/HomeAssistant-integration-for-Ambientika/issues",
