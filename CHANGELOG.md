@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.7.0b1 – 2026-12-23 (beta)
 
 - Messages under **Settings > Repairs** (11 languages): a filter needs cleaning, a unit has had no connection for more than 30 minutes, no data from the Ambientika cloud for more than 15 minutes. They go away by themselves. The filter message of a Master or standalone unit resets the filter counter; for a Slave, whose counter the cloud cannot clear, it says what to do instead.
 - Every message that appears or goes away fires the event `ambientika_alert`, for notifications on the phone.
