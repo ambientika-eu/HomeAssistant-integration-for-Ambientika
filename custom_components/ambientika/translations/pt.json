@@ -25,7 +25,8 @@
         "menu_options": {
           "general": "Geral",
           "radon": "NeuraCell-X proteção contra radão",
-          "dewpoint": "NeuraCell-X controlo do ponto de orvalho"
+          "dewpoint": "NeuraCell-X controlo do ponto de orvalho",
+          "messages": "Avisos"
         }
       },
       "general": {
@@ -42,9 +43,7 @@
           "temperature_avg_hysteresis_devices": "Histerese de temperatura por unidade",
           "temperature_avg_window_min": "Janela própria da temperatura (média)",
           "slave_filter_soft_reset": "Registar a manutenção do filtro dos Slaves",
-          "filter_ack_ttl_days": "Validade de uma confirmação do filtro",
-          "message_offline": "Aviso quando uma unidade não tem ligação",
-          "message_cloud": "Aviso quando a nuvem não responde"
+          "filter_ack_ttl_days": "Validade de uma confirmação do filtro"
         },
         "data_description": {
           "poll_interval": "Com que frequência o estado de cada unidade é lido da nuvem.",
@@ -58,9 +57,7 @@
           "temperature_avg_hysteresis_devices": "Por exemplo: Quarto=0.3",
           "temperature_avg_window_min": "Em minutos. 0 = a mesma janela da humidade.",
           "slave_filter_soft_reset": "Um Slave tem o seu próprio contador do filtro, que a nuvem não consegue limpar. Com esta opção a reposição do filtro regista a manutenção: o estado do filtro indica bom e o valor da unidade continua visível como estado do filtro bruto.",
-          "filter_ack_ttl_days": "Passados estes dias volta a ser mostrado o estado do filtro da própria unidade.",
-          "message_offline": "Em Configurações > Reparações, após 30 minutos sem estado. Deixe desativado se as unidades forem por vezes desligadas ou se o Wi-Fi for fraco.",
-          "message_cloud": "Em Configurações > Reparações, após 15 minutos sem que tenha sido possível ler qualquer unidade."
+          "filter_ack_ttl_days": "Passados estes dias volta a ser mostrado o estado do filtro da própria unidade."
         }
       },
       "radon": {
@@ -112,6 +109,17 @@
           "dewpoint_block_devices": "Nomes como na app ou números de série, separados por vírgulas. Vazio = todas as unidades.",
           "dewpoint_lost_action": "O que acontece ao bloqueio quando a entidade fica indisponível.",
           "dewpoint_fallback_timeout": "Se o bloqueio mantiver as unidades desligadas enquanto o controlo do ponto de orvalho e o sensor de radão estiverem ambos desligados durante este tempo, as unidades bloqueadas funcionam com recuperação de calor. 0 = nunca."
+        }
+      },
+      "messages": {
+        "description": "O aviso de que um filtro precisa de ser limpo está sempre ativo.",
+        "data": {
+          "message_offline": "Aviso quando uma unidade não tem ligação",
+          "message_cloud": "Aviso quando a nuvem não responde"
+        },
+        "data_description": {
+          "message_offline": "Em Configurações > Reparações, após 30 minutos sem estado. Deixe desativado se as unidades forem por vezes desligadas ou se o Wi-Fi for fraco.",
+          "message_cloud": "Em Configurações > Reparações, após 15 minutos sem que tenha sido possível ler qualquer unidade."
         }
       }
     }

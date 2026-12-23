@@ -8,7 +8,7 @@ LOGGER: Logger = getLogger(__package__)
 
 NAME = "Ambientika"
 DOMAIN = "ambientika"
-VERSION = "1.7.0b2"
+VERSION = "1.7.0b3"
 
 DEFAULT_HOST = "https://app.ambientika.eu:4521"  # This is the default from ambientika_py. I am not aware of other values yet.
 
@@ -117,10 +117,17 @@ GENERAL_OPTIONS = {
     CONF_TEMPERATURE_AVG_WINDOW_MIN: 0,
     CONF_SLAVE_FILTER_SOFT_RESET: False,
     CONF_FILTER_ACK_TTL_DAYS: 90,
+}
+MESSAGE_OPTIONS = {
     CONF_MESSAGE_OFFLINE: False,
     CONF_MESSAGE_CLOUD: False,
 }
-DEFAULT_OPTIONS = {**GENERAL_OPTIONS, **RADON_OPTIONS, **DEWPOINT_OPTIONS}
+DEFAULT_OPTIONS = {
+    **GENERAL_OPTIONS,
+    **RADON_OPTIONS,
+    **DEWPOINT_OPTIONS,
+    **MESSAGE_OPTIONS,
+}
 
 # Seconds after a filter reset before the status is read again to see whether
 # the counter has changed (the cloud acknowledges the call either way).

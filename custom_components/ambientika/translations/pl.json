@@ -25,7 +25,8 @@
         "menu_options": {
           "general": "Ogólne",
           "radon": "NeuraCell-X ochrona przed radonem",
-          "dewpoint": "NeuraCell-X sterowanie punktem rosy"
+          "dewpoint": "NeuraCell-X sterowanie punktem rosy",
+          "messages": "Komunikaty"
         }
       },
       "general": {
@@ -42,9 +43,7 @@
           "temperature_avg_hysteresis_devices": "Własna histereza temperatury dla urządzenia",
           "temperature_avg_window_min": "Własne okno temperatury (średnia)",
           "slave_filter_soft_reset": "Odnotuj konserwację filtra urządzeń Slave",
-          "filter_ack_ttl_days": "Ważność potwierdzenia filtra",
-          "message_offline": "Komunikat, gdy urządzenie nie ma połączenia",
-          "message_cloud": "Komunikat, gdy chmura nie odpowiada"
+          "filter_ack_ttl_days": "Ważność potwierdzenia filtra"
         },
         "data_description": {
           "poll_interval": "Jak często stan każdego urządzenia jest odczytywany z chmury.",
@@ -58,9 +57,7 @@
           "temperature_avg_hysteresis_devices": "Na przykład: Sypialnia=0.3",
           "temperature_avg_window_min": "W minutach. 0 = to samo okno co dla wilgotności.",
           "slave_filter_soft_reset": "Urządzenie Slave ma własny licznik filtra, którego chmura nie może wyzerować. Z tą opcją reset filtra odnotowuje konserwację: stan filtra pokazuje dobry, a wartość urządzenia pozostaje widoczna jako surowy stan filtra.",
-          "filter_ack_ttl_days": "Po tylu dniach znów pokazywany jest stan filtra samego urządzenia.",
-          "message_offline": "W Ustawienia > Naprawy, po 30 minutach bez statusu. Pozostaw wyłączone, jeśli urządzenia są czasem wyłączane lub Wi-Fi jest słabe.",
-          "message_cloud": "W Ustawienia > Naprawy, po 15 minutach, w których nie udało się odczytać żadnego urządzenia."
+          "filter_ack_ttl_days": "Po tylu dniach znów pokazywany jest stan filtra samego urządzenia."
         }
       },
       "radon": {
@@ -112,6 +109,17 @@
           "dewpoint_block_devices": "Nazwy jak w aplikacji lub numery seryjne, oddzielone przecinkami. Puste = wszystkie urządzenia.",
           "dewpoint_lost_action": "Co dzieje się z blokadą, gdy encja staje się niedostępna.",
           "dewpoint_fallback_timeout": "Jeśli blokada trzyma urządzenia wyłączone, a sterownik punktu rosy i czujnik radonu są oba odłączone przez ten czas, zablokowane urządzenia pracują z odzyskiem ciepła. 0 = nigdy."
+        }
+      },
+      "messages": {
+        "description": "Komunikat o konieczności czyszczenia filtra jest zawsze włączony.",
+        "data": {
+          "message_offline": "Komunikat, gdy urządzenie nie ma połączenia",
+          "message_cloud": "Komunikat, gdy chmura nie odpowiada"
+        },
+        "data_description": {
+          "message_offline": "W Ustawienia > Naprawy, po 30 minutach bez statusu. Pozostaw wyłączone, jeśli urządzenia są czasem wyłączane lub Wi-Fi jest słabe.",
+          "message_cloud": "W Ustawienia > Naprawy, po 15 minutach, w których nie udało się odczytać żadnego urządzenia."
         }
       }
     }

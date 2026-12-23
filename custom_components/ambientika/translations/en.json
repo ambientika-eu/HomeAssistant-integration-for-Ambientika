@@ -25,7 +25,8 @@
         "menu_options": {
           "general": "General",
           "radon": "NeuraCell-X radon protection",
-          "dewpoint": "NeuraCell-X dew-point control"
+          "dewpoint": "NeuraCell-X dew-point control",
+          "messages": "Messages"
         }
       },
       "general": {
@@ -42,9 +43,7 @@
           "temperature_avg_hysteresis_devices": "Own temperature hysteresis per unit",
           "temperature_avg_window_min": "Own window of Temperature (averaged)",
           "slave_filter_soft_reset": "Record the filter maintenance of Slaves",
-          "filter_ack_ttl_days": "Validity of a filter acknowledgement",
-          "message_offline": "Message when a unit has no connection",
-          "message_cloud": "Message when the cloud does not answer"
+          "filter_ack_ttl_days": "Validity of a filter acknowledgement"
         },
         "data_description": {
           "poll_interval": "How often the status of every unit is read from the cloud.",
@@ -58,9 +57,7 @@
           "temperature_avg_hysteresis_devices": "For example: Bedroom=0.3",
           "temperature_avg_window_min": "In minutes. 0 = the same window as for the humidity.",
           "slave_filter_soft_reset": "A Slave keeps its own filter counter, which the cloud cannot clear. With this option the filter reset records the maintenance: the filter status reads good, the unit's own value stays visible as the raw filter status.",
-          "filter_ack_ttl_days": "After this many days the filter status of the unit itself is shown again.",
-          "message_offline": "Under Settings > Repairs, after 30 minutes without a status. Leave it off if units are switched off at times or the Wi-Fi is weak.",
-          "message_cloud": "Under Settings > Repairs, after 15 minutes in which no unit could be read."
+          "filter_ack_ttl_days": "After this many days the filter status of the unit itself is shown again."
         }
       },
       "radon": {
@@ -112,6 +109,17 @@
           "dewpoint_block_devices": "Names as in the app or serial numbers, separated by commas. Empty = all units.",
           "dewpoint_lost_action": "What happens to the block when the entity becomes unavailable.",
           "dewpoint_fallback_timeout": "If the block holds the units off while dew-point controller and radon sensor are both disconnected for this long, the blocked units run heat recovery. 0 = never."
+        }
+      },
+      "messages": {
+        "description": "The message that a filter needs cleaning is always on.",
+        "data": {
+          "message_offline": "Message when a unit has no connection",
+          "message_cloud": "Message when the cloud does not answer"
+        },
+        "data_description": {
+          "message_offline": "Under Settings > Repairs, after 30 minutes without a status. Leave it off if units are switched off at times or the Wi-Fi is weak.",
+          "message_cloud": "Under Settings > Repairs, after 15 minutes in which no unit could be read."
         }
       }
     }

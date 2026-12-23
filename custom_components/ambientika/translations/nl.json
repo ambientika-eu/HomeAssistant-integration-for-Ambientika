@@ -25,7 +25,8 @@
         "menu_options": {
           "general": "Algemeen",
           "radon": "NeuraCell-X radonbescherming",
-          "dewpoint": "NeuraCell-X dauwpuntregeling"
+          "dewpoint": "NeuraCell-X dauwpuntregeling",
+          "messages": "Meldingen"
         }
       },
       "general": {
@@ -42,9 +43,7 @@
           "temperature_avg_hysteresis_devices": "Eigen temperatuurhysterese per apparaat",
           "temperature_avg_window_min": "Eigen venster van de temperatuur (gemiddeld)",
           "slave_filter_soft_reset": "Filteronderhoud van Slaves vastleggen",
-          "filter_ack_ttl_days": "Geldigheid van een filterbevestiging",
-          "message_offline": "Melding als een apparaat geen verbinding heeft",
-          "message_cloud": "Melding als de cloud niet antwoordt"
+          "filter_ack_ttl_days": "Geldigheid van een filterbevestiging"
         },
         "data_description": {
           "poll_interval": "Hoe vaak de status van elk apparaat uit de cloud wordt gelezen.",
@@ -58,9 +57,7 @@
           "temperature_avg_hysteresis_devices": "Bijvoorbeeld: Slaapkamer=0.3",
           "temperature_avg_window_min": "In minuten. 0 = hetzelfde venster als voor de luchtvochtigheid.",
           "slave_filter_soft_reset": "Een Slave heeft een eigen filterteller die de cloud niet kan wissen. Met deze optie legt de filterreset het onderhoud vast: de filterstatus toont goed, de waarde van het apparaat blijft zichtbaar als filterstatus ruw.",
-          "filter_ack_ttl_days": "Na zoveel dagen wordt weer de filterstatus van het apparaat zelf getoond.",
-          "message_offline": "Onder Instellingen > Reparaties, na 30 minuten zonder status. Uit laten als apparaten soms uitgeschakeld zijn of de wifi zwak is.",
-          "message_cloud": "Onder Instellingen > Reparaties, na 15 minuten waarin geen enkel apparaat kon worden gelezen."
+          "filter_ack_ttl_days": "Na zoveel dagen wordt weer de filterstatus van het apparaat zelf getoond."
         }
       },
       "radon": {
@@ -112,6 +109,17 @@
           "dewpoint_block_devices": "Namen zoals in de app of serienummers, gescheiden door komma's. Leeg = alle apparaten.",
           "dewpoint_lost_action": "Wat er met de blokkering gebeurt als de entiteit niet meer beschikbaar is.",
           "dewpoint_fallback_timeout": "Houdt de blokkering de apparaten uit terwijl dauwpuntregeling en radonsensor beide zo lang niet verbonden zijn, dan draaien de geblokkeerde apparaten met warmteterugwinning. 0 = nooit."
+        }
+      },
+      "messages": {
+        "description": "De melding dat een filter gereinigd moet worden, staat altijd aan.",
+        "data": {
+          "message_offline": "Melding als een apparaat geen verbinding heeft",
+          "message_cloud": "Melding als de cloud niet antwoordt"
+        },
+        "data_description": {
+          "message_offline": "Onder Instellingen > Reparaties, na 30 minuten zonder status. Uit laten als apparaten soms uitgeschakeld zijn of de wifi zwak is.",
+          "message_cloud": "Onder Instellingen > Reparaties, na 15 minuten waarin geen enkel apparaat kon worden gelezen."
         }
       }
     }

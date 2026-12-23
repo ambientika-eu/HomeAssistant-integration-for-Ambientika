@@ -25,7 +25,8 @@
         "menu_options": {
           "general": "Général",
           "radon": "NeuraCell-X protection radon",
-          "dewpoint": "NeuraCell-X régulation du point de rosée"
+          "dewpoint": "NeuraCell-X régulation du point de rosée",
+          "messages": "Messages"
         }
       },
       "general": {
@@ -42,9 +43,7 @@
           "temperature_avg_hysteresis_devices": "Hystérésis de température par unité",
           "temperature_avg_window_min": "Fenêtre propre de la température (moyenne)",
           "slave_filter_soft_reset": "Enregistrer l'entretien du filtre des Slaves",
-          "filter_ack_ttl_days": "Validité d'un acquittement du filtre",
-          "message_offline": "Message quand une unité n'est pas connectée",
-          "message_cloud": "Message quand le cloud ne répond pas"
+          "filter_ack_ttl_days": "Validité d'un acquittement du filtre"
         },
         "data_description": {
           "poll_interval": "À quelle fréquence l'état de chaque unité est lu depuis le cloud.",
@@ -58,9 +57,7 @@
           "temperature_avg_hysteresis_devices": "Par exemple : Chambre=0.3",
           "temperature_avg_window_min": "En minutes. 0 = la même fenêtre que pour l'humidité.",
           "slave_filter_soft_reset": "Un Slave possède son propre compteur de filtre que le cloud ne peut pas remettre à zéro. Avec cette option, la réinitialisation du filtre enregistre l'entretien : l'état du filtre indique bon, la valeur de l'unité reste visible comme état du filtre brut.",
-          "filter_ack_ttl_days": "Après ce nombre de jours, l'état du filtre de l'unité elle-même est de nouveau affiché.",
-          "message_offline": "Dans Paramètres > Réparations, après 30 minutes sans état. À laisser désactivé si des unités sont parfois éteintes ou si le Wi-Fi est faible.",
-          "message_cloud": "Dans Paramètres > Réparations, après 15 minutes sans qu'aucune unité n'ait pu être lue."
+          "filter_ack_ttl_days": "Après ce nombre de jours, l'état du filtre de l'unité elle-même est de nouveau affiché."
         }
       },
       "radon": {
@@ -112,6 +109,17 @@
           "dewpoint_block_devices": "Noms comme dans l'application ou numéros de série, séparés par des virgules. Vide = toutes les unités.",
           "dewpoint_lost_action": "Ce qu'il advient du blocage quand l'entité devient indisponible.",
           "dewpoint_fallback_timeout": "Si le blocage maintient les unités à l'arrêt alors que la régulation du point de rosée et le capteur de radon sont tous deux déconnectés pendant ce temps, les unités bloquées fonctionnent avec récupération de chaleur. 0 = jamais."
+        }
+      },
+      "messages": {
+        "description": "Le message indiquant qu'un filtre doit être nettoyé est toujours activé.",
+        "data": {
+          "message_offline": "Message quand une unité n'est pas connectée",
+          "message_cloud": "Message quand le cloud ne répond pas"
+        },
+        "data_description": {
+          "message_offline": "Dans Paramètres > Réparations, après 30 minutes sans état. À laisser désactivé si des unités sont parfois éteintes ou si le Wi-Fi est faible.",
+          "message_cloud": "Dans Paramètres > Réparations, après 15 minutes sans qu'aucune unité n'ait pu être lue."
         }
       }
     }

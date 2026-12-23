@@ -25,7 +25,8 @@
         "menu_options": {
           "general": "Generelt",
           "radon": "NeuraCell-X radonbeskyttelse",
-          "dewpoint": "NeuraCell-X dugpunktsstyring"
+          "dewpoint": "NeuraCell-X dugpunktsstyring",
+          "messages": "Meddelelser"
         }
       },
       "general": {
@@ -42,9 +43,7 @@
           "temperature_avg_hysteresis_devices": "Egen temperaturhysterese pr. enhed",
           "temperature_avg_window_min": "Eget vindue for temperatur (gennemsnit)",
           "slave_filter_soft_reset": "Registrer filtervedligeholdelse for Slaves",
-          "filter_ack_ttl_days": "Gyldighed af en filterkvittering",
-          "message_offline": "Meddelelse, når en enhed ikke har forbindelse",
-          "message_cloud": "Meddelelse, når skyen ikke svarer"
+          "filter_ack_ttl_days": "Gyldighed af en filterkvittering"
         },
         "data_description": {
           "poll_interval": "Hvor ofte status for hver enhed læses fra skyen.",
@@ -58,9 +57,7 @@
           "temperature_avg_hysteresis_devices": "For eksempel: Soveværelse=0.3",
           "temperature_avg_window_min": "I minutter. 0 = samme vindue som for luftfugtigheden.",
           "slave_filter_soft_reset": "En Slave har sin egen filtertæller, som skyen ikke kan nulstille. Med denne indstilling registrerer filternulstillingen vedligeholdelsen: filterstatus viser god, og enhedens egen værdi kan stadig ses som filterstatus rå.",
-          "filter_ack_ttl_days": "Efter så mange dage vises enhedens egen filterstatus igen.",
-          "message_offline": "Under Indstillinger > Reparationer, efter 30 minutter uden status. Lad den være slået fra, hvis enheder af og til er slukket, eller wi-fi er svagt.",
-          "message_cloud": "Under Indstillinger > Reparationer, efter 15 minutter, hvor ingen enhed kunne aflæses."
+          "filter_ack_ttl_days": "Efter så mange dage vises enhedens egen filterstatus igen."
         }
       },
       "radon": {
@@ -112,6 +109,17 @@
           "dewpoint_block_devices": "Navne som i appen eller serienumre, adskilt med kommaer. Tom = alle enheder.",
           "dewpoint_lost_action": "Hvad der sker med spærringen, når entiteten bliver utilgængelig.",
           "dewpoint_fallback_timeout": "Hvis spærringen holder enhederne slukket, mens dugpunktsstyring og radonsensor begge er afbrudt så længe, kører de spærrede enheder med varmegenvinding. 0 = aldrig."
+        }
+      },
+      "messages": {
+        "description": "Meddelelsen om, at et filter skal rengøres, er altid slået til.",
+        "data": {
+          "message_offline": "Meddelelse, når en enhed ikke har forbindelse",
+          "message_cloud": "Meddelelse, når skyen ikke svarer"
+        },
+        "data_description": {
+          "message_offline": "Under Indstillinger > Reparationer, efter 30 minutter uden status. Lad den være slået fra, hvis enheder af og til er slukket, eller wi-fi er svagt.",
+          "message_cloud": "Under Indstillinger > Reparationer, efter 15 minutter, hvor ingen enhed kunne aflæses."
         }
       }
     }

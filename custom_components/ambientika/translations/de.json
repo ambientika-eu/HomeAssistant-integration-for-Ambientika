@@ -25,7 +25,8 @@
         "menu_options": {
           "general": "Allgemein",
           "radon": "NeuraCell-X Radonschutz",
-          "dewpoint": "NeuraCell-X Taupunktsteuerung"
+          "dewpoint": "NeuraCell-X Taupunktsteuerung",
+          "messages": "Meldungen"
         }
       },
       "general": {
@@ -42,9 +43,7 @@
           "temperature_avg_hysteresis_devices": "Eigene Temperatur-Hysterese je Gerät",
           "temperature_avg_window_min": "Eigenes Fenster der Temperatur (gemittelt)",
           "slave_filter_soft_reset": "Filterwartung von Slaves quittieren",
-          "filter_ack_ttl_days": "Gültigkeit einer Filterquittung",
-          "message_offline": "Meldung, wenn ein Gerät keine Verbindung hat",
-          "message_cloud": "Meldung, wenn die Cloud nicht antwortet"
+          "filter_ack_ttl_days": "Gültigkeit einer Filterquittung"
         },
         "data_description": {
           "poll_interval": "Wie oft der Status jedes Geräts aus der Cloud gelesen wird.",
@@ -58,9 +57,7 @@
           "temperature_avg_hysteresis_devices": "Zum Beispiel: Schlafzimmer=0.3",
           "temperature_avg_window_min": "In Minuten. 0 = dasselbe Fenster wie für die Luftfeuchtigkeit.",
           "slave_filter_soft_reset": "Ein Slave führt einen eigenen Filterzähler, den die Cloud nicht löschen kann. Mit dieser Option hält der Filter-Reset die Wartung fest: Der Filterstatus zeigt gut, der Wert des Geräts bleibt als Filterstatus roh sichtbar.",
-          "filter_ack_ttl_days": "Nach so vielen Tagen wird wieder der Filterstatus des Geräts selbst gezeigt.",
-          "message_offline": "Unter Einstellungen > Reparaturen, nach 30 Minuten ohne Status. Ausgeschaltet lassen, wenn Geräte zeitweise abgeschaltet sind oder das WLAN schwach ist.",
-          "message_cloud": "Unter Einstellungen > Reparaturen, nach 15 Minuten, in denen kein Gerät gelesen werden konnte."
+          "filter_ack_ttl_days": "Nach so vielen Tagen wird wieder der Filterstatus des Geräts selbst gezeigt."
         }
       },
       "radon": {
@@ -112,6 +109,17 @@
           "dewpoint_block_devices": "Namen wie in der App oder Seriennummern, durch Kommas getrennt. Leer = alle Geräte.",
           "dewpoint_lost_action": "Was mit der Sperre geschieht, wenn die Entität nicht mehr verfügbar ist.",
           "dewpoint_fallback_timeout": "Hält die Sperre die Geräte aus, während Taupunktsteuerung und Radonsensor beide so lange getrennt sind, laufen die gesperrten Geräte mit Wärmerückgewinnung. 0 = nie."
+        }
+      },
+      "messages": {
+        "description": "Die Meldung, dass ein Filter gereinigt werden muss, ist immer eingeschaltet.",
+        "data": {
+          "message_offline": "Meldung, wenn ein Gerät keine Verbindung hat",
+          "message_cloud": "Meldung, wenn die Cloud nicht antwortet"
+        },
+        "data_description": {
+          "message_offline": "Unter Einstellungen > Reparaturen, nach 30 Minuten ohne Status. Ausgeschaltet lassen, wenn Geräte zeitweise abgeschaltet sind oder das WLAN schwach ist.",
+          "message_cloud": "Unter Einstellungen > Reparaturen, nach 15 Minuten, in denen kein Gerät gelesen werden konnte."
         }
       }
     }

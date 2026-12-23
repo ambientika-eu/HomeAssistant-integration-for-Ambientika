@@ -25,7 +25,8 @@
         "menu_options": {
           "general": "Obecné",
           "radon": "NeuraCell-X ochrana proti radonu",
-          "dewpoint": "NeuraCell-X řízení rosného bodu"
+          "dewpoint": "NeuraCell-X řízení rosného bodu",
+          "messages": "Hlášení"
         }
       },
       "general": {
@@ -42,9 +43,7 @@
           "temperature_avg_hysteresis_devices": "Vlastní hystereze teploty pro jednotku",
           "temperature_avg_window_min": "Vlastní okno teploty (průměr)",
           "slave_filter_soft_reset": "Zaznamenat údržbu filtru jednotek Slave",
-          "filter_ack_ttl_days": "Platnost potvrzení filtru",
-          "message_offline": "Hlášení, když jednotka nemá spojení",
-          "message_cloud": "Hlášení, když cloud neodpovídá"
+          "filter_ack_ttl_days": "Platnost potvrzení filtru"
         },
         "data_description": {
           "poll_interval": "Jak často se z cloudu čte stav každé jednotky.",
@@ -58,9 +57,7 @@
           "temperature_avg_hysteresis_devices": "Například: Ložnice=0.3",
           "temperature_avg_window_min": "V minutách. 0 = stejné okno jako pro vlhkost.",
           "slave_filter_soft_reset": "Jednotka Slave má vlastní počitadlo filtru, které cloud nedokáže vynulovat. S touto možností reset filtru zaznamená údržbu: stav filtru ukazuje dobrý a hodnota jednotky zůstává vidět jako surový stav filtru.",
-          "filter_ack_ttl_days": "Po tolika dnech se opět zobrazí stav filtru samotné jednotky.",
-          "message_offline": "V Nastavení > Opravy, po 30 minutách bez stavu. Nechte vypnuté, pokud jsou jednotky občas vypnuté nebo je Wi-Fi slabá.",
-          "message_cloud": "V Nastavení > Opravy, po 15 minutách, během nichž nešlo načíst žádnou jednotku."
+          "filter_ack_ttl_days": "Po tolika dnech se opět zobrazí stav filtru samotné jednotky."
         }
       },
       "radon": {
@@ -112,6 +109,17 @@
           "dewpoint_block_devices": "Názvy jako v aplikaci nebo sériová čísla, oddělené čárkami. Prázdné = všechny jednotky.",
           "dewpoint_lost_action": "Co se stane s blokováním, když entita přestane být dostupná.",
           "dewpoint_fallback_timeout": "Pokud blokování drží jednotky vypnuté a řízení rosného bodu i senzor radonu jsou oba odpojené po tuto dobu, blokované jednotky běží s rekuperací tepla. 0 = nikdy."
+        }
+      },
+      "messages": {
+        "description": "Hlášení, že je třeba vyčistit filtr, je vždy zapnuté.",
+        "data": {
+          "message_offline": "Hlášení, když jednotka nemá spojení",
+          "message_cloud": "Hlášení, když cloud neodpovídá"
+        },
+        "data_description": {
+          "message_offline": "V Nastavení > Opravy, po 30 minutách bez stavu. Nechte vypnuté, pokud jsou jednotky občas vypnuté nebo je Wi-Fi slabá.",
+          "message_cloud": "V Nastavení > Opravy, po 15 minutách, během nichž nešlo načíst žádnou jednotku."
         }
       }
     }

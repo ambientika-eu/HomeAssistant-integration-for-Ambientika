@@ -38,6 +38,7 @@ from .const import (
     DEFAULT_OPTIONS,
     DEWPOINT_OPTIONS,
     GENERAL_OPTIONS,
+    MESSAGE_OPTIONS,
     RADON_OPTIONS,
     DOMAIN,
     LOGGER,
@@ -153,6 +154,8 @@ GENERAL_FIELDS = {
     CONF_TEMPERATURE_AVG_WINDOW_MIN: _number(0, 240, 1, "min"),
     CONF_SLAVE_FILTER_SOFT_RESET: selector.BooleanSelector(),
     CONF_FILTER_ACK_TTL_DAYS: _number(1, 3650, 1, "d"),
+}
+MESSAGE_FIELDS = {
     CONF_MESSAGE_OFFLINE: selector.BooleanSelector(),
     CONF_MESSAGE_CLOUD: selector.BooleanSelector(),
 }
@@ -234,14 +237,15 @@ PAGES = {
     "general": (GENERAL_FIELDS, GENERAL_OPTIONS),
     "radon": (RADON_FIELDS, RADON_OPTIONS),
     "dewpoint": (DEWPOINT_FIELDS, DEWPOINT_OPTIONS),
+    "messages": (MESSAGE_FIELDS, MESSAGE_OPTIONS),
 }
 
 
 class AmbientikaOptionsFlow(config_entries.OptionsFlow):
-    """The options, on three pages: general, radon protection, dew-point control."""
+    """The options, on one page each: general, radon, dew point, messages."""
 
     async def async_step_init(self, user_input: dict | None = None) -> FlowResult:
-        """Offer the three pages."""
+        """Offer the pages."""
         return self.async_show_menu(step_id="init", menu_options=list(PAGES))
 
     async def async_step_general(self, user_input: dict | None = None) -> FlowResult:
@@ -255,6 +259,10 @@ class AmbientikaOptionsFlow(config_entries.OptionsFlow):
     async def async_step_dewpoint(self, user_input: dict | None = None) -> FlowResult:
         """Show the page for NeuraCell-X dew-point control."""
         return self._page("dewpoint", user_input)
+
+    async def async_step_messages(self, user_input: dict | None = None) -> FlowResult:
+        """Show the page with the messages that are off by default."""
+        return self._page("messages", user_input)
 
     def _page(self, page: str, user_input: dict | None) -> FlowResult:
         """Show one page and store it; the integration reloads by itself."""

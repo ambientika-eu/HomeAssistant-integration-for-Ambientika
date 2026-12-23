@@ -46,7 +46,7 @@ Units whose firmware versions the cloud names also get the diagnostic sensor Fir
 | No connection (off by default) | The cloud has had no status of the unit for more than 30 minutes |
 | No data from the Ambientika cloud (off by default) | No unit could be read for more than 15 minutes |
 
-The two messages that are off by default are switched on under **Configure → General**. All messages go away by themselves once the problem is gone.
+The two messages that are off by default are switched on under **Configure → Messages**. All messages go away by themselves once the problem is gone.
 
 Every message that appears or goes away also fires the event `ambientika_alert` (`type`: `filter`, `offline` or `cloud`; `device`, `serial_number`, `active`), for example for a notification:
 
@@ -74,9 +74,11 @@ Commands for the same unit within 0.8 seconds are sent in one call, so an automa
 
 ## Options
 
-**Settings → Devices & services → Ambientika → Configure** has three pages.
+**Settings → Devices & services → Ambientika → Configure** has four pages.
 
-**General** offers the options of the Ambientika MQTT Bridge under the same names: reading interval, failed readings until a unit is unavailable, time to collect commands, window and hysteresis of the averaged values (also per unit, as `Name=value`), and the filter maintenance of Slaves. Two more options switch on the messages about units without connection and about the cloud.
+**General** offers the options of the Ambientika MQTT Bridge under the same names: reading interval, failed readings until a unit is unavailable, time to collect commands, window and hysteresis of the averaged values (also per unit, as `Name=value`), and the filter maintenance of Slaves.
+
+**Messages** switches on the messages about units without connection and about a cloud that does not answer.
 
 ## NeuraCell-X: radon protection and dew-point control
 
