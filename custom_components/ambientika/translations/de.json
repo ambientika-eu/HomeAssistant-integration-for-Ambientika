@@ -42,7 +42,9 @@
           "temperature_avg_hysteresis_devices": "Eigene Temperatur-Hysterese je Gerät",
           "temperature_avg_window_min": "Eigenes Fenster der Temperatur (gemittelt)",
           "slave_filter_soft_reset": "Filterwartung von Slaves quittieren",
-          "filter_ack_ttl_days": "Gültigkeit einer Filterquittung"
+          "filter_ack_ttl_days": "Gültigkeit einer Filterquittung",
+          "message_offline": "Meldung, wenn ein Gerät keine Verbindung hat",
+          "message_cloud": "Meldung, wenn die Cloud nicht antwortet"
         },
         "data_description": {
           "poll_interval": "Wie oft der Status jedes Geräts aus der Cloud gelesen wird.",
@@ -56,7 +58,9 @@
           "temperature_avg_hysteresis_devices": "Zum Beispiel: Schlafzimmer=0.3",
           "temperature_avg_window_min": "In Minuten. 0 = dasselbe Fenster wie für die Luftfeuchtigkeit.",
           "slave_filter_soft_reset": "Ein Slave führt einen eigenen Filterzähler, den die Cloud nicht löschen kann. Mit dieser Option hält der Filter-Reset die Wartung fest: Der Filterstatus zeigt gut, der Wert des Geräts bleibt als Filterstatus roh sichtbar.",
-          "filter_ack_ttl_days": "Nach so vielen Tagen wird wieder der Filterstatus des Geräts selbst gezeigt."
+          "filter_ack_ttl_days": "Nach so vielen Tagen wird wieder der Filterstatus des Geräts selbst gezeigt.",
+          "message_offline": "Unter Einstellungen > Reparaturen, nach 30 Minuten ohne Status. Ausgeschaltet lassen, wenn Geräte zeitweise abgeschaltet sind oder das WLAN schwach ist.",
+          "message_cloud": "Unter Einstellungen > Reparaturen, nach 15 Minuten, in denen kein Gerät gelesen werden konnte."
         }
       },
       "radon": {
@@ -425,10 +429,6 @@
           "not_loaded": "Die Ambientika-Integration ist nicht geladen."
         }
       }
-    },
-    "filter_slave": {
-      "title": "{device}: Filter reinigen",
-      "description": "{device} meldet, dass der Filter gereinigt werden muss. Das Gerät ist ein Slave: Die Cloud kann seinen Filterzähler nicht löschen, daher bleibt diese Meldung auch nach der Reinigung stehen. Um die Wartung festzuhalten, schalten Sie die Option „Filterwartung von Slaves quittieren“ ein (Einstellungen > Geräte & Dienste > Ambientika > Konfigurieren > Allgemein) und drücken Sie die Taste „Filter zurücksetzen“ des Geräts."
     },
     "offline": {
       "title": "{device} hat keine Verbindung",

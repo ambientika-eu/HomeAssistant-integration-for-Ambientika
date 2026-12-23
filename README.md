@@ -42,11 +42,11 @@ Units whose firmware versions the cloud names also get the diagnostic sensor Fir
 
 | Message | When |
 | --- | --- |
-| Clean the filter | The unit reports the filter status bad. After cleaning, the message resets the filter counter; if the reset did not take, it comes back. For a Slave it says how to record the maintenance |
-| No connection | The cloud has had no status of the unit for more than 30 minutes |
-| No data from the Ambientika cloud | No unit could be read for more than 15 minutes |
+| Clean the filter | A Master or standalone unit reports the filter status bad. After cleaning, the message resets the filter counter; if the reset did not take, it comes back. Slaves get no message, because the cloud cannot clear their counter; see their sensor Filter Status |
+| No connection (off by default) | The cloud has had no status of the unit for more than 30 minutes |
+| No data from the Ambientika cloud (off by default) | No unit could be read for more than 15 minutes |
 
-The messages go away by themselves once the problem is gone. A message you do not need, for example for a unit you have switched off for the season, can be ignored there.
+The two messages that are off by default are switched on under **Configure → General**. All messages go away by themselves once the problem is gone.
 
 Every message that appears or goes away also fires the event `ambientika_alert` (`type`: `filter`, `offline` or `cloud`; `device`, `serial_number`, `active`), for example for a notification:
 
@@ -76,7 +76,7 @@ Commands for the same unit within 0.8 seconds are sent in one call, so an automa
 
 **Settings → Devices & services → Ambientika → Configure** has three pages.
 
-**General** offers the options of the Ambientika MQTT Bridge under the same names: reading interval, failed readings until a unit is unavailable, time to collect commands, window and hysteresis of the averaged values (also per unit, as `Name=value`), and the filter maintenance of Slaves.
+**General** offers the options of the Ambientika MQTT Bridge under the same names: reading interval, failed readings until a unit is unavailable, time to collect commands, window and hysteresis of the averaged values (also per unit, as `Name=value`), and the filter maintenance of Slaves. Two more options switch on the messages about units without connection and about the cloud.
 
 ## NeuraCell-X: radon protection and dew-point control
 

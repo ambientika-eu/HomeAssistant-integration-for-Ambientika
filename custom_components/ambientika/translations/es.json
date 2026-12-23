@@ -42,7 +42,9 @@
           "temperature_avg_hysteresis_devices": "Histéresis de temperatura por unidad",
           "temperature_avg_window_min": "Ventana propia de la temperatura (media)",
           "slave_filter_soft_reset": "Registrar el mantenimiento del filtro de los Slaves",
-          "filter_ack_ttl_days": "Validez de una confirmación del filtro"
+          "filter_ack_ttl_days": "Validez de una confirmación del filtro",
+          "message_offline": "Aviso cuando una unidad no tiene conexión",
+          "message_cloud": "Aviso cuando la nube no responde"
         },
         "data_description": {
           "poll_interval": "Cada cuánto se lee de la nube el estado de cada unidad.",
@@ -56,7 +58,9 @@
           "temperature_avg_hysteresis_devices": "Por ejemplo: Dormitorio=0.3",
           "temperature_avg_window_min": "En minutos. 0 = la misma ventana que para la humedad.",
           "slave_filter_soft_reset": "Un Slave lleva su propio contador de filtro, que la nube no puede borrar. Con esta opción el restablecimiento del filtro registra el mantenimiento: el estado del filtro indica bueno y el valor de la unidad sigue visible como estado del filtro sin procesar.",
-          "filter_ack_ttl_days": "Pasados estos días se vuelve a mostrar el estado del filtro de la propia unidad."
+          "filter_ack_ttl_days": "Pasados estos días se vuelve a mostrar el estado del filtro de la propia unidad.",
+          "message_offline": "En Configuración > Reparaciones, tras 30 minutos sin estado. Déjelo desactivado si a veces se apagan unidades o si el wifi es débil.",
+          "message_cloud": "En Configuración > Reparaciones, tras 15 minutos sin poder leer ninguna unidad."
         }
       },
       "radon": {
@@ -425,10 +429,6 @@
           "not_loaded": "La integración Ambientika no está cargada."
         }
       }
-    },
-    "filter_slave": {
-      "title": "{device}: limpiar el filtro",
-      "description": "{device} indica que hay que limpiar el filtro. La unidad es un Slave: la nube no puede borrar su contador de filtro, por lo que este aviso permanece incluso después de la limpieza. Para registrar el mantenimiento, active la opción «Registrar el mantenimiento del filtro de los Slaves» (Configuración > Dispositivos y servicios > Ambientika > Configurar > General) y pulse el botón «Restablecer filtro» de la unidad."
     },
     "offline": {
       "title": "{device} no tiene conexión",

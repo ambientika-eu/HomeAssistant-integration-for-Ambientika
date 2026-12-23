@@ -99,11 +99,9 @@ def test_filter_message_during_and_after_a_reset() -> None:
     assert tracker.update([OK], 90) == set()
 
 
-def test_filter_of_a_slave_and_of_a_unit_that_goes_away() -> None:
-    """A Slave gets its own text; a unit that goes away keeps its filter message."""
+def test_filter_of_a_unit_that_goes_away() -> None:
+    """A unit that goes away keeps its filter message."""
     tracker = logic.ProblemTracker()
-    slave = Unit("A", answers=True, filter_bad=True, filter_stuck=True)
-    assert tracker.update([slave, OTHER], 0) == {("filter_slave", "A")}
     assert tracker.update([DIRTY, OTHER], 30) == FILTER
     assert tracker.update([GONE, OTHER], 60) == FILTER
     assert tracker.update([GONE, OTHER], 1860) == FILTER | OFFLINE

@@ -42,7 +42,9 @@
           "temperature_avg_hysteresis_devices": "Egen temperaturhysteres per enhet",
           "temperature_avg_window_min": "Eget fönster för temperatur (medelvärde)",
           "slave_filter_soft_reset": "Registrera filterunderhåll för Slaves",
-          "filter_ack_ttl_days": "Giltighet för en filterkvittering"
+          "filter_ack_ttl_days": "Giltighet för en filterkvittering",
+          "message_offline": "Meddelande när en enhet saknar anslutning",
+          "message_cloud": "Meddelande när molnet inte svarar"
         },
         "data_description": {
           "poll_interval": "Hur ofta status för varje enhet läses från molnet.",
@@ -56,7 +58,9 @@
           "temperature_avg_hysteresis_devices": "Till exempel: Sovrum=0.3",
           "temperature_avg_window_min": "I minuter. 0 = samma fönster som för luftfuktigheten.",
           "slave_filter_soft_reset": "En Slave har en egen filterräknare som molnet inte kan nollställa. Med det här alternativet registrerar filteråterställningen underhållet: filterstatus visar bra, och enhetens eget värde syns fortfarande som filterstatus rå.",
-          "filter_ack_ttl_days": "Efter så många dagar visas enhetens egen filterstatus igen."
+          "filter_ack_ttl_days": "Efter så många dagar visas enhetens egen filterstatus igen.",
+          "message_offline": "Under Inställningar > Reparationer, efter 30 minuter utan status. Låt det vara avstängt om enheter ibland är avstängda eller om wifi är svagt.",
+          "message_cloud": "Under Inställningar > Reparationer, efter 15 minuter då ingen enhet kunde läsas."
         }
       },
       "radon": {
@@ -425,10 +429,6 @@
           "not_loaded": "Ambientika-integrationen är inte laddad."
         }
       }
-    },
-    "filter_slave": {
-      "title": "{device}: rengör filtret",
-      "description": "{device} meddelar att filtret behöver rengöras. Enheten är en Slave: molnet kan inte nollställa dess filterräknare, så det här meddelandet står kvar även efter rengöringen. För att registrera underhållet slår du på alternativet ”Registrera filterunderhåll för Slaves” (Inställningar > Enheter och tjänster > Ambientika > Konfigurera > Allmänt) och trycker på enhetens knapp ”Återställ filter”."
     },
     "offline": {
       "title": "{device} saknar anslutning",

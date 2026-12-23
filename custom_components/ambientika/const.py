@@ -8,7 +8,7 @@ LOGGER: Logger = getLogger(__package__)
 
 NAME = "Ambientika"
 DOMAIN = "ambientika"
-VERSION = "1.7.0b1"
+VERSION = "1.7.0b2"
 
 DEFAULT_HOST = "https://app.ambientika.eu:4521"  # This is the default from ambientika_py. I am not aware of other values yet.
 
@@ -34,6 +34,9 @@ CONF_TEMPERATURE_AVG_HYSTERESIS_DEVICES = "temperature_avg_hysteresis_devices"
 CONF_TEMPERATURE_AVG_WINDOW_MIN = "temperature_avg_window_min"
 CONF_SLAVE_FILTER_SOFT_RESET = "slave_filter_soft_reset"
 CONF_FILTER_ACK_TTL_DAYS = "filter_ack_ttl_days"
+# Messages under Settings > Repairs that are off unless chosen (not in the bridge).
+CONF_MESSAGE_OFFLINE = "message_offline"
+CONF_MESSAGE_CLOUD = "message_cloud"
 
 # NeuraCell-X: radon protection and dew-point control. The options of the
 # bridge; where the bridge names an MQTT topic, a Home Assistant entity is named.
@@ -114,6 +117,8 @@ GENERAL_OPTIONS = {
     CONF_TEMPERATURE_AVG_WINDOW_MIN: 0,
     CONF_SLAVE_FILTER_SOFT_RESET: False,
     CONF_FILTER_ACK_TTL_DAYS: 90,
+    CONF_MESSAGE_OFFLINE: False,
+    CONF_MESSAGE_CLOUD: False,
 }
 DEFAULT_OPTIONS = {**GENERAL_OPTIONS, **RADON_OPTIONS, **DEWPOINT_OPTIONS}
 

@@ -42,7 +42,9 @@
           "temperature_avg_hysteresis_devices": "Vlastní hystereze teploty pro jednotku",
           "temperature_avg_window_min": "Vlastní okno teploty (průměr)",
           "slave_filter_soft_reset": "Zaznamenat údržbu filtru jednotek Slave",
-          "filter_ack_ttl_days": "Platnost potvrzení filtru"
+          "filter_ack_ttl_days": "Platnost potvrzení filtru",
+          "message_offline": "Hlášení, když jednotka nemá spojení",
+          "message_cloud": "Hlášení, když cloud neodpovídá"
         },
         "data_description": {
           "poll_interval": "Jak často se z cloudu čte stav každé jednotky.",
@@ -56,7 +58,9 @@
           "temperature_avg_hysteresis_devices": "Například: Ložnice=0.3",
           "temperature_avg_window_min": "V minutách. 0 = stejné okno jako pro vlhkost.",
           "slave_filter_soft_reset": "Jednotka Slave má vlastní počitadlo filtru, které cloud nedokáže vynulovat. S touto možností reset filtru zaznamená údržbu: stav filtru ukazuje dobrý a hodnota jednotky zůstává vidět jako surový stav filtru.",
-          "filter_ack_ttl_days": "Po tolika dnech se opět zobrazí stav filtru samotné jednotky."
+          "filter_ack_ttl_days": "Po tolika dnech se opět zobrazí stav filtru samotné jednotky.",
+          "message_offline": "V Nastavení > Opravy, po 30 minutách bez stavu. Nechte vypnuté, pokud jsou jednotky občas vypnuté nebo je Wi-Fi slabá.",
+          "message_cloud": "V Nastavení > Opravy, po 15 minutách, během nichž nešlo načíst žádnou jednotku."
         }
       },
       "radon": {
@@ -425,10 +429,6 @@
           "not_loaded": "Integrace Ambientika není načtena."
         }
       }
-    },
-    "filter_slave": {
-      "title": "{device}: vyčistit filtr",
-      "description": "{device} hlásí, že je třeba vyčistit filtr. Jednotka je typu Slave: cloud nedokáže vynulovat její počitadlo filtru, proto toto hlášení zůstává i po vyčištění. Chcete-li údržbu zaznamenat, zapněte možnost „Zaznamenat údržbu filtru jednotek Slave“ (Nastavení > Zařízení a služby > Ambientika > Nastavit > Obecné) a stiskněte tlačítko „Reset filtru“ jednotky."
     },
     "offline": {
       "title": "{device} nemá spojení",

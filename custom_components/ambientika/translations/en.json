@@ -42,7 +42,9 @@
           "temperature_avg_hysteresis_devices": "Own temperature hysteresis per unit",
           "temperature_avg_window_min": "Own window of Temperature (averaged)",
           "slave_filter_soft_reset": "Record the filter maintenance of Slaves",
-          "filter_ack_ttl_days": "Validity of a filter acknowledgement"
+          "filter_ack_ttl_days": "Validity of a filter acknowledgement",
+          "message_offline": "Message when a unit has no connection",
+          "message_cloud": "Message when the cloud does not answer"
         },
         "data_description": {
           "poll_interval": "How often the status of every unit is read from the cloud.",
@@ -56,7 +58,9 @@
           "temperature_avg_hysteresis_devices": "For example: Bedroom=0.3",
           "temperature_avg_window_min": "In minutes. 0 = the same window as for the humidity.",
           "slave_filter_soft_reset": "A Slave keeps its own filter counter, which the cloud cannot clear. With this option the filter reset records the maintenance: the filter status reads good, the unit's own value stays visible as the raw filter status.",
-          "filter_ack_ttl_days": "After this many days the filter status of the unit itself is shown again."
+          "filter_ack_ttl_days": "After this many days the filter status of the unit itself is shown again.",
+          "message_offline": "Under Settings > Repairs, after 30 minutes without a status. Leave it off if units are switched off at times or the Wi-Fi is weak.",
+          "message_cloud": "Under Settings > Repairs, after 15 minutes in which no unit could be read."
         }
       },
       "radon": {
@@ -425,10 +429,6 @@
           "not_loaded": "The Ambientika integration is not loaded."
         }
       }
-    },
-    "filter_slave": {
-      "title": "{device}: clean the filter",
-      "description": "{device} reports that its filter needs cleaning. The unit is a Slave: the cloud cannot clear its filter counter, so this message stays even after cleaning. To record the maintenance, switch on the option “Record the filter maintenance of Slaves” (Settings > Devices & services > Ambientika > Configure > General) and press the button “Filter Reset” of the unit."
     },
     "offline": {
       "title": "{device} has no connection",

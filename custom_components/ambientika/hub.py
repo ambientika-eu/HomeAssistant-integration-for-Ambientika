@@ -643,13 +643,17 @@ class AmbientikaHub(DataUpdateCoordinator[dict[str, DeviceStatus | None]]):
         role = live if live is not None else (getattr(device, "role", "") or "")
         return str(role).lower()
 
+    def is_slave(self, device: Device) -> bool:
+        """Return whether a unit runs as a Slave."""
+        return self._role_of(device).startswith("slave")
+
     def zone_master(self, device: Device) -> Device | None:
         """Return the Master of the zone of a Slave, None for every other unit.
 
         A coupled group has one Master and one or more Slaves that share a zone
         index within one house.
         """
-        if not self._role_of(device).startswith("slave"):
+        if not self.is_slave(device):
             return None
         zone = getattr(device, "zone_index", None)
         if zone is None:

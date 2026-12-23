@@ -578,7 +578,6 @@ def find_firmware(*answers: Any) -> dict[str, dict[str, str]]:
 
 # ----- problems that need the user -----
 PROBLEM_FILTER = "filter"
-PROBLEM_FILTER_SLAVE = "filter_slave"
 PROBLEM_OFFLINE = "offline"
 PROBLEM_CLOUD = "cloud"
 # Seconds a problem has to last before it is shown.
@@ -596,9 +595,6 @@ class UnitReading:
     # the cloud answers, but has no status of this unit
     not_reported: bool = False
     filter_bad: bool = False
-    # a Slave whose counter the cloud cannot clear and whose maintenance is not
-    # recorded either
-    filter_stuck: bool = False
     # a filter reset is under way
     resetting: bool = False
 
@@ -640,7 +636,6 @@ class ProblemTracker:
                 continue
             self._offline_since.pop(unit.serial, None)
             if unit.filter_bad and not unit.resetting:
-                kind = PROBLEM_FILTER_SLAVE if unit.filter_stuck else PROBLEM_FILTER
-                shown.add((kind, unit.serial))
+                shown.add((PROBLEM_FILTER, unit.serial))
         self._shown = shown
         return set(shown)

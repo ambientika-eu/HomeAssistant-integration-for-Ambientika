@@ -42,7 +42,9 @@
           "temperature_avg_hysteresis_devices": "Eigen temperatuurhysterese per apparaat",
           "temperature_avg_window_min": "Eigen venster van de temperatuur (gemiddeld)",
           "slave_filter_soft_reset": "Filteronderhoud van Slaves vastleggen",
-          "filter_ack_ttl_days": "Geldigheid van een filterbevestiging"
+          "filter_ack_ttl_days": "Geldigheid van een filterbevestiging",
+          "message_offline": "Melding als een apparaat geen verbinding heeft",
+          "message_cloud": "Melding als de cloud niet antwoordt"
         },
         "data_description": {
           "poll_interval": "Hoe vaak de status van elk apparaat uit de cloud wordt gelezen.",
@@ -56,7 +58,9 @@
           "temperature_avg_hysteresis_devices": "Bijvoorbeeld: Slaapkamer=0.3",
           "temperature_avg_window_min": "In minuten. 0 = hetzelfde venster als voor de luchtvochtigheid.",
           "slave_filter_soft_reset": "Een Slave heeft een eigen filterteller die de cloud niet kan wissen. Met deze optie legt de filterreset het onderhoud vast: de filterstatus toont goed, de waarde van het apparaat blijft zichtbaar als filterstatus ruw.",
-          "filter_ack_ttl_days": "Na zoveel dagen wordt weer de filterstatus van het apparaat zelf getoond."
+          "filter_ack_ttl_days": "Na zoveel dagen wordt weer de filterstatus van het apparaat zelf getoond.",
+          "message_offline": "Onder Instellingen > Reparaties, na 30 minuten zonder status. Uit laten als apparaten soms uitgeschakeld zijn of de wifi zwak is.",
+          "message_cloud": "Onder Instellingen > Reparaties, na 15 minuten waarin geen enkel apparaat kon worden gelezen."
         }
       },
       "radon": {
@@ -425,10 +429,6 @@
           "not_loaded": "De Ambientika-integratie is niet geladen."
         }
       }
-    },
-    "filter_slave": {
-      "title": "{device}: filter reinigen",
-      "description": "{device} meldt dat het filter gereinigd moet worden. Het apparaat is een Slave: de cloud kan de filterteller niet wissen, daarom blijft deze melding ook na het reinigen staan. Schakel om het onderhoud vast te leggen de optie ‘Filteronderhoud van Slaves vastleggen’ in (Instellingen > Apparaten & diensten > Ambientika > Configureren > Algemeen) en druk op de knop ‘Filter resetten’ van het apparaat."
     },
     "offline": {
       "title": "{device} heeft geen verbinding",
