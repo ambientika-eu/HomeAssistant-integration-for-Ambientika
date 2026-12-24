@@ -377,7 +377,14 @@ class AmbientikaHub(DataUpdateCoordinator[dict[str, DeviceStatus | None]]):
             return
         device.firmware = firmware
         registry = dr.async_get(self.hass)
-        entry = registry.async_get_device(identifiers={(DOMAIN, device.serial_number)})
+        identifier = (DOMAIN, device.serial_number)
+        # Home Assistant 2027.8 drops async_get_device; older versions have only that.
+        if hasattr(registry, "async_get_device_by_identifier"):
+            entry = registry.async_get_device_by_identifier(
+                identifier, self.config_entry.entry_id
+            )
+        else:
+            entry = registry.async_get_device(identifiers={identifier})
         if entry is not None:
             registry.async_update_device(
                 entry.id, sw_version=firmware.get("controller")

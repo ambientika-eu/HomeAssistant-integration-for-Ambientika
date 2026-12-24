@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.7.0b3 – 2026-12-23 (beta)
+## 1.7.0b4 – 2026-12-24 (beta)
 
 - Messages under **Settings > Repairs** (11 languages): the filter of a Master or standalone unit needs cleaning. After cleaning, the message resets the filter counter. Slaves get no message, because the cloud cannot clear their counter.
 - Two more messages, off unless switched on under Configure > Messages: a unit has had no connection for more than 30 minutes, and no data from the Ambientika cloud for more than 15 minutes. All messages go away by themselves.
