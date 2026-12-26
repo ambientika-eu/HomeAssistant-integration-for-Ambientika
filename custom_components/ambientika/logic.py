@@ -15,6 +15,7 @@ This module has no Home Assistant imports.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from logging import Logger
 import math
@@ -605,11 +606,20 @@ class ProblemTracker:
     The idea and the times come from Ambientika Plus by Andrea Saino (MIT).
     """
 
-    def __init__(self) -> None:
-        """Start without a problem."""
-        self._offline_since: dict[str, float] = {}
+    def __init__(self, shown: Iterable[tuple[str, str | None]] = ()) -> None:
+        """Start with the problems that were shown before a restart, if any.
+
+        They go on as if there had been no restart: each one stays until the
+        readings say that it is gone.
+        """
+        self._shown: set[tuple[str, str | None]] = set(shown)
+        # A unit shown as being without contact stays so until it answers.
+        self._offline_since: dict[str, float] = {
+            serial: float("-inf")
+            for kind, serial in self._shown
+            if kind == PROBLEM_OFFLINE and serial is not None
+        }
         self._cloud_down_since: float | None = None
-        self._shown: set[tuple[str, str | None]] = set()
 
     def update(
         self, readings: list[UnitReading], now: float

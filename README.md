@@ -48,7 +48,7 @@ Units whose firmware versions the cloud names also get the diagnostic sensor Fir
 
 The two messages that are off by default are switched on under **Configure → Messages**. All messages go away by themselves once the problem is gone.
 
-Every message that appears or goes away also fires the event `ambientika_alert` (`type`: `filter`, `offline` or `cloud`; `device`, `serial_number`, `active`), for example for a notification:
+Every message that appears or goes away also fires the event `ambientika_alert` (`type`: `filter`, `offline` or `cloud`; `device`, `serial_number`, `active`). A message that is still open after a restart of Home Assistant or a reload of the integration is shown again, but the event is not fired a second time. An event that comes up while Home Assistant is starting is fired about a minute later, when automations listen. For example for a notification:
 
 ```yaml
 triggers:

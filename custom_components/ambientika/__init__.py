@@ -16,6 +16,7 @@ from .api import AmbientikaApiClientAuthenticationError, AmbientikaApiClientErro
 from .const import DOMAIN
 from .hub import AmbientikaHub
 from .migration import async_migrate_unique_ids, async_restore_deleted_entities
+from .problems import DATA_TOLD
 
 PLATFORMS: list[Platform] = [
     Platform.BUTTON,
@@ -80,6 +81,7 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     from homeassistant.helpers.storage import Store  # noqa: PLC0415
 
     hass.data.get(f"{DOMAIN}_stored", {}).pop(entry.entry_id, None)
+    hass.data.get(DATA_TOLD, {}).pop(entry.entry_id, None)
     await Store(hass, 1, f"{DOMAIN}.{entry.entry_id}").async_remove()
 
 

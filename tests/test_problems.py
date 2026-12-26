@@ -107,6 +107,40 @@ def test_filter_of_a_unit_that_goes_away() -> None:
     assert tracker.update([GONE, OTHER], 1860) == FILTER | OFFLINE
 
 
+def test_messages_from_before_a_restart_go_on() -> None:
+    """What was shown before a restart stays until the readings say it is gone."""
+    tracker = logic.ProblemTracker(OFFLINE | FILTER)
+    assert tracker.update([GONE, OTHER], 0) == OFFLINE | FILTER
+    assert tracker.update([DIRTY, OTHER], 30) == FILTER
+    assert tracker.update([OK, OTHER], 60) == set()
+    # From here on like any other unit: 30 minutes again.
+    assert tracker.update([GONE, OTHER], 90) == set()
+    assert tracker.update([GONE, OTHER], 1889) == set()
+    assert tracker.update([GONE, OTHER], 1890) == OFFLINE
+
+
+def test_messages_from_before_a_restart_that_are_solved() -> None:
+    """A problem that was solved while Home Assistant was off goes at once."""
+    assert logic.ProblemTracker(OFFLINE | FILTER).update([OK, OTHER], 0) == set()
+    assert logic.ProblemTracker(FILTER).update([DIRTY, OTHER], 0) == FILTER
+    # the unit is no longer part of the account
+    assert logic.ProblemTracker(OFFLINE | FILTER).update([OTHER], 0) == set()
+    assert logic.ProblemTracker({CLOUD}).update([OK, OTHER], 0) == set()
+
+
+def test_cloud_message_from_before_a_restart() -> None:
+    """Without the cloud everything from before the restart stays."""
+    tracker = logic.ProblemTracker(FILTER | {CLOUD})
+    assert tracker.update([FAILED_A, FAILED_B], 0) == FILTER | {CLOUD}
+    assert tracker.update([FAILED_A, FAILED_B], 5000) == FILTER | {CLOUD}
+    assert tracker.update([DIRTY, OTHER], 5030) == FILTER
+    # not known before: 15 minutes as always
+    tracker = logic.ProblemTracker(FILTER)
+    assert tracker.update([FAILED_A, FAILED_B], 0) == FILTER
+    assert tracker.update([FAILED_A, FAILED_B], 899) == FILTER
+    assert tracker.update([FAILED_A, FAILED_B], 900) == FILTER | {CLOUD}
+
+
 def test_no_units() -> None:
     """An account without units has no problems."""
     assert logic.ProblemTracker().update([], 99999) == set()

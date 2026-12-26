@@ -1,10 +1,10 @@
 # Changelog
 
-## 1.7.0b4 – 2026-12-24 (beta)
+## 1.7.0b5 – 2026-12-26 (beta)
 
 - Messages under **Settings > Repairs** (11 languages): the filter of a Master or standalone unit needs cleaning. After cleaning, the message resets the filter counter. Slaves get no message, because the cloud cannot clear their counter.
 - Two more messages, off unless switched on under Configure > Messages: a unit has had no connection for more than 30 minutes, and no data from the Ambientika cloud for more than 15 minutes. All messages go away by themselves.
-- Every message that appears or goes away fires the event `ambientika_alert`, for notifications on the phone.
+- Every message that appears or goes away fires the event `ambientika_alert`, for notifications on the phone. A message that is still open after a restart of Home Assistant or a reload of the integration is not announced a second time, and an event that comes up while Home Assistant is starting waits until automations listen.
 - Firmware version of the controller on the device page, and a diagnostic sensor "Firmware" with the versions of the radio module as attributes, for units whose versions the cloud names. The cloud is not asked more often for this.
 - The idea for the messages and the firmware versions comes from [Ambientika Plus](https://github.com/trapassati/ambientika-plus) by Andrea Saino (MIT). Thank you!
 - Humidity level (11 languages): the select and the sensor show the threshold of the humidity alarm with each level – Dry (40 %), Normal (60 %), Moist (75 %). Only the texts change; the states `dry`, `normal` and `moist` stay the same, so automations are not affected (#3).

@@ -8,7 +8,7 @@ LOGGER: Logger = getLogger(__package__)
 
 NAME = "Ambientika"
 DOMAIN = "ambientika"
-VERSION = "1.7.0b4"
+VERSION = "1.7.0b5"
 
 DEFAULT_HOST = "https://app.ambientika.eu:4521"  # This is the default from ambientika_py. I am not aware of other values yet.
 
